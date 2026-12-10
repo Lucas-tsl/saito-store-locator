@@ -9,6 +9,8 @@ Quatrième plugin de la famille Saito, après
 [Saito FAQ](https://wordpress.org/plugins/saito-faq/) et
 [Saito Calendar Event](https://github.com/Lucas-tsl/saito-calendar-event).
 
+📖 **Documentation et téléchargement : [lucas-troteseil.fr/saito/saito-store-locator](https://lucas-troteseil.fr/saito/saito-store-locator)**
+
 ## Fonctionnalités
 
 - **Recherche** par ville ou code postal (communes françaises intégrées, codes
