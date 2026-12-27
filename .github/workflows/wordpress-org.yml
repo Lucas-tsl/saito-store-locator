@@ -1,0 +1,87 @@
+name: WordPress.org
+
+# Envoi vers le SVN WordPress.org.
+#   Pull request     : contrôle et simulation, rien n'est envoyé.
+#   Fusion, tag seul : rien.
+#   Release publiée  : contrôle, puis attente de l'accord donné dans
+#                      l'environnement « wordpress-org », puis envoi.
+# Sans relecteur obligatoire sur cet environnement, l'envoi est refusé.
+
+on:
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  controle:
+    name: Contrôle et simulation d'envoi
+    if: github.event_name == 'pull_request' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    outputs:
+      a_envoyer: ${{ steps.simulation.outputs.a_envoyer }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Assembler le plugin
+        run: ./scripts/build-wporg-release.sh --skip-plugin-check
+
+      - name: Simuler l'envoi
+        id: simulation
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq subversion >/dev/null
+          ./scripts/deploy-wporg.sh saito-store-locator
+
+      - name: Accord obligatoire et CI verte sur main
+        if: github.event_name == 'release' && steps.simulation.outputs.a_envoyer == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          reviewers=$(gh api "repos/$GITHUB_REPOSITORY/environments/wordpress-org" \
+            --jq '[.protection_rules[]? | select(.type == "required_reviewers")] | length') || reviewers=0
+          if [ "$reviewers" = 0 ]; then
+            echo "::error::Créer l'environnement « wordpress-org » avec un relecteur obligatoire (Settings > Environments)."
+            exit 1
+          fi
+          ci=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&event=push&branch=main" \
+            --jq '.workflow_runs[0].conclusion // "absente"')
+          if [ "$ci" != success ]; then
+            echo "::error::CI de main sur ce commit : $ci. Publier la release depuis un commit de main dont la CI est verte."
+            exit 1
+          fi
+
+      - name: Plugin Check (outil officiel WordPress.org)
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./build/saito-store-locator
+
+  envoi:
+    name: Envoi sur WordPress.org
+    needs: controle
+    if: github.event_name == 'release' && needs.controle.outputs.a_envoyer == 'oui'
+    runs-on: ubuntu-latest
+    environment:
+      name: wordpress-org
+      url: https://wordpress.org/plugins/saito-store-locator/
+    concurrency: wordpress-org
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Assembler le plugin
+        run: ./scripts/build-wporg-release.sh --skip-plugin-check
+
+      - name: Installer Subversion
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq subversion >/dev/null
+
+      - name: Envoyer
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          SVN_USERNAME: lucastsl
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: ./scripts/deploy-wporg.sh saito-store-locator --publish
