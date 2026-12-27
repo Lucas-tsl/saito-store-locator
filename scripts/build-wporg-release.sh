@@ -110,7 +110,7 @@ for required in (
     'saito-store-locator/uninstall.php',
     'saito-store-locator/assets/vendor/leaflet/leaflet.js',
     'saito-store-locator/assets/vendor/leaflet/leaflet.css',
-    'saito-store-locator/assets/vendor/leaflet.markercluster/leaflet.markercluster.js',
+    'saito-store-locator/assets/vendor/leaflet.markercluster/leaflet.markercluster-global.js',
     'saito-store-locator/assets/data/communes.min.json',
 ):
     assert required in names, f"Fichier manquant dans le zip : {required} (.distignore trop large ?)"

@@ -91,7 +91,7 @@ includes/store.php         Enseigne, casse des noms, horaires, téléphone, iden
 includes/seo.php           Fiches indexables : titre, description, canonique, plan du site
 assets/js/storelocator.js  Carte, recherche, géolocalisation (traductions via wp-i18n)
 assets/data/communes.min.json  Communes françaises (1,7 Mo, 0,6 Mo compressé)
-assets/vendor/             Leaflet 1.9.4 et Leaflet.markercluster 1.5.3 (builds officiels)
+assets/vendor/             Leaflet 1.9.4 et Leaflet.markercluster 2.0.0 (builds officiels)
 tools/build-communes.py    Régénère communes.min.json depuis la base officielle des codes postaux
 ```
 

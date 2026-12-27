@@ -19,15 +19,14 @@ function saito_sl_register_assets() {
 	$vendor = SAITO_SL_URL . 'assets/vendor/';
 
 	wp_register_style( 'saito-sl-leaflet', $vendor . 'leaflet/leaflet.css', array(), '1.9.4' );
-	wp_register_style( 'saito-sl-markercluster', $vendor . 'leaflet.markercluster/MarkerCluster.css', array( 'saito-sl-leaflet' ), '1.5.3' );
-	wp_register_style( 'saito-sl', SAITO_SL_URL . 'assets/css/storelocator.css', array( 'saito-sl-markercluster' ), saito_sl_asset_version( 'assets/css/storelocator.css' ) );
+	wp_register_style( 'saito-sl', SAITO_SL_URL . 'assets/css/storelocator.css', array( 'saito-sl-leaflet' ), saito_sl_asset_version( 'assets/css/storelocator.css' ) );
 
 	$footer = array(
 		'in_footer' => true,
 		'strategy'  => 'defer',
 	);
 	wp_register_script( 'saito-sl-leaflet', $vendor . 'leaflet/leaflet.js', array(), '1.9.4', $footer );
-	wp_register_script( 'saito-sl-markercluster', $vendor . 'leaflet.markercluster/leaflet.markercluster.js', array( 'saito-sl-leaflet' ), '1.5.3', $footer );
+	wp_register_script( 'saito-sl-markercluster', $vendor . 'leaflet.markercluster/leaflet.markercluster-global.js', array( 'saito-sl-leaflet' ), '2.0.0', $footer );
 	wp_register_script( 'saito-sl', SAITO_SL_URL . 'assets/js/storelocator.js', array( 'saito-sl-markercluster', 'wp-i18n' ), saito_sl_asset_version( 'assets/js/storelocator.js' ), $footer );
 	wp_set_script_translations( 'saito-sl', 'saito-store-locator' );
 
