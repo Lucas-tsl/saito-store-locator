@@ -4,7 +4,7 @@ Tags: store locator, map, stores, dealer locator, google sheets
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,10 @@ Google: https://policies.google.com/privacy — Apple: https://www.apple.com/leg
 
 == Changelog ==
 
+= 1.0.2 =
+* Leaflet.markercluster updated from 1.5.3 to 2.0.0.
+* Groups of stores on the map have a name for screen readers.
+
 = 1.0.1 =
 * New look: the Saito icon and logo are now green.
 * The shared Saito menu lists Saito AI Disclosure.
@@ -119,6 +123,9 @@ Google: https://policies.google.com/privacy — Apple: https://www.apple.com/leg
 
 == Upgrade Notice ==
 
+= 1.0.2 =
+The library that groups the markers on the map is up to date.
+
 = 1.0.1 =
 The Tools page of the Saito menu is removed: saved CSS moves to the additional CSS of WordPress, saved JavaScript is no longer added to the site.
 
@@ -130,7 +137,7 @@ First public release.
 This plugin bundles the following open-source software and open data, unmodified:
 
 * Leaflet 1.9.4 (BSD 2-Clause License) — https://github.com/Leaflet/Leaflet
-* Leaflet.markercluster 1.5.3 (MIT License) — https://github.com/Leaflet/Leaflet.markercluster
+* Leaflet.markercluster 2.0.0 (MIT License) — https://github.com/Leaflet/Leaflet.markercluster
 
 The files in `assets/vendor/` are the official distribution builds of these projects, with their license files. Their full source code is available at the addresses above.
 

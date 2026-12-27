@@ -652,6 +652,9 @@
 			maxClusterRadius: 45,
 			disableClusteringAtZoom: 13,
 			chunkedLoading: true,
+			clusterLabel: function (cluster) {
+				return sprintf(__('%d points de vente', 'saito-store-locator'), cluster.getChildCount());
+			},
 			iconCreateFunction: function (cluster) {
 				var count = cluster.getChildCount();
 				var size = count < 10 ? 34 : count < 50 ? 40 : 46;
