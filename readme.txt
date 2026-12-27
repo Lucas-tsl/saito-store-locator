@@ -4,7 +4,7 @@ Tags: store locator, map, stores, dealer locator, google sheets
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,10 +106,21 @@ Google: https://policies.google.com/privacy — Apple: https://www.apple.com/leg
 
 == Changelog ==
 
+= 1.0.1 =
+* New look: the Saito icon and logo are now green.
+* The shared Saito menu lists Saito AI Disclosure.
+* The Tools page of the Saito menu (additional CSS and JavaScript) is removed,
+  following the WordPress.org guidelines. Saved CSS moves to the additional CSS
+  of WordPress; saved JavaScript is no longer added to the site and is shown in
+  an admin notice so that it can be copied elsewhere.
+
 = 1.0.0 =
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+The Tools page of the Saito menu is removed: saved CSS moves to the additional CSS of WordPress, saved JavaScript is no longer added to the site.
 
 = 1.0.0 =
 First public release.
