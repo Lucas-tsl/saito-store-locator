@@ -4,7 +4,7 @@ Tags: store locator, map, stores, dealer locator, google sheets
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,9 @@ Google: https://policies.google.com/privacy — Apple: https://www.apple.com/leg
 4. The import report shown before the new list goes live.
 
 == Changelog ==
+
+= 1.0.3 =
+* Fix: when the French address service was unavailable or overloaded during an import, the address was kept as "not found" for 30 days. It is now asked again at the next import.
 
 = 1.0.2 =
 * Leaflet.markercluster updated from 1.5.3 to 2.0.0.
