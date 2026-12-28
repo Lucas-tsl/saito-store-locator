@@ -95,7 +95,15 @@ function esc_url_raw( $url, $protocols = array( 'http', 'https' ) ) {
 	$scheme = strtolower( (string) parse_url( (string) $url, PHP_URL_SCHEME ) );
 	return in_array( $scheme, $protocols, true ) ? (string) $url : '';
 }
-function add_query_arg( $key, $value, $url ) {
+function add_query_arg( ...$args ) {
+	if ( is_array( $args[0] ) ) {
+		$url = $args[1];
+		foreach ( $args[0] as $name => $content ) {
+			$url = add_query_arg( $name, $content, $url );
+		}
+		return $url;
+	}
+	list( $key, $value, $url ) = $args;
 	$url = remove_query_arg( $key, $url );
 	return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . $key . '=' . $value;
 }

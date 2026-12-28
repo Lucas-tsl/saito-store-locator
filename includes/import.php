@@ -429,8 +429,13 @@ function saito_sl_geocode( $address ) {
 
 	$cache_key = 'saito_sl_geo_' . md5( strtolower( $address ) );
 	$cached    = get_transient( $cache_key );
-	if ( is_array( $cached ) ) {
-		return $cached ? $cached : null;
+	if ( 'introuvable' === $cached ) {
+		return null;
+	}
+	// Un tableau vide vient d'une version antérieure à la 1.0.3, où une panne du
+	// service était aussi retenue comme « introuvable » : on redemande.
+	if ( is_array( $cached ) && $cached ) {
+		return $cached;
 	}
 
 	$url      = add_query_arg(
@@ -441,21 +446,26 @@ function saito_sl_geocode( $address ) {
 		'https://data.geopf.fr/geocodage/search'
 	);
 	$response = wp_safe_remote_get( $url, array( 'timeout' => 6 ) );
-	$found    = array();
 
-	if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
-		$body = json_decode( wp_remote_retrieve_body( $response ), true );
-		if ( ! empty( $body['features'][0]['geometry']['coordinates'] ) ) {
-			$score = isset( $body['features'][0]['properties']['score'] ) ? (float) $body['features'][0]['properties']['score'] : 0;
-			if ( $score >= 0.5 ) {
-				$coords = $body['features'][0]['geometry']['coordinates'];
-				$found  = array( round( (float) $coords[1], 7 ), round( (float) $coords[0], 7 ) );
-			}
-		}
-	} elseif ( is_wp_error( $response ) ) {
-		return null; // Erreur réseau : ne pas mettre en cache.
+	// Erreur réseau, service saturé ou en panne : ne rien retenir, l'adresse sera
+	// redemandée au prochain import.
+	if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+		return null;
+	}
+	$body = json_decode( wp_remote_retrieve_body( $response ), true );
+	if ( ! isset( $body['features'] ) || ! is_array( $body['features'] ) ) {
+		return null;
 	}
 
-	set_transient( $cache_key, $found, 30 * DAY_IN_SECONDS );
-	return $found ? $found : null;
+	$found = null;
+	if ( ! empty( $body['features'][0]['geometry']['coordinates'] ) ) {
+		$score = isset( $body['features'][0]['properties']['score'] ) ? (float) $body['features'][0]['properties']['score'] : 0;
+		if ( $score >= 0.5 ) {
+			$coords = $body['features'][0]['geometry']['coordinates'];
+			$found  = array( round( (float) $coords[1], 7 ), round( (float) $coords[0], 7 ) );
+		}
+	}
+
+	set_transient( $cache_key, $found ? $found : 'introuvable', 30 * DAY_IN_SECONDS );
+	return $found;
 }
