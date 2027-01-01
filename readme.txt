@@ -4,7 +4,7 @@ Tags: store locator, map, stores, dealer locator, google sheets
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,7 @@ Saito Store Locator shows **where to find your products**: a full-width map with
 
 **Requirements and language**
 
-The admin interface and visitor texts are in French and ready for translation. The postcode / town search is built for France (stores in other countries can be found by name or town). Opening hours are read in French ("Lundi-Samedi 10h-19h ; Dimanche fermé").
+The admin interface and visitor texts are in French and English, following the language of the site, and ready for other translations. The postcode / town search is built for France (stores in other countries can be found by name or town). Opening hours are read in French ("Lundi-Samedi 10h-19h ; Dimanche fermé").
 
 == Installation ==
 
@@ -105,6 +105,10 @@ Google: https://policies.google.com/privacy — Apple: https://www.apple.com/leg
 4. The import report shown before the new list goes live.
 
 == Changelog ==
+
+= 1.0.5 =
+* The plugin is now available in English: settings, shared Saito menu and visitor texts follow the language of the site. Nothing changes on a French site.
+* In English, opening hours use the 19:30 format.
 
 = 1.0.4 =
 * New Saito look: new logo, new menu icon, and green accents in the Saito dashboard.
