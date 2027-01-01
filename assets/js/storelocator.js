@@ -69,7 +69,7 @@
 		if (km < 1) {
 			return Math.max(10, Math.round(km * 100) * 10) + ' m';
 		}
-		return km.toLocaleString('fr-FR', { maximumFractionDigits: km < 10 ? 1 : 0 }) + ' km';
+		return km.toLocaleString(LOCALE, { maximumFractionDigits: km < 10 ? 1 : 0 }) + ' km';
 	}
 
 	function el(tag, className, text) {
@@ -277,7 +277,14 @@
 
 	var OTHER_BRAND = (CFG.labels && CFG.labels.otherBrand) || __('Autres', 'saito-store-locator');
 	var SIGNATURE = (CFG.labels && CFG.labels.signature) || '';
+	var LOCALE = CFG.locale || 'fr-FR';
+	var IS_ENGLISH = LOCALE.indexOf('en') === 0;
 	var DAY_NAMES = CFG.dayNames || ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+
+	/** Jour dans une phrase : « lundi » en français, « Monday » en anglais. */
+	function inlineDayName(index) {
+		return IS_ENGLISH ? DAY_NAMES[index] : DAY_NAMES[index].toLowerCase();
+	}
 
 	/** « MAISON DUPONT LE BOUSCAT » → « Maison Dupont Le Bouscat » (texte déjà en casse mixte : inchangé). */
 	function titleCase(text) {
@@ -367,7 +374,11 @@
 			.join(', ');
 	}
 
+	/** « 19h30 » en français, « 19:30 » en anglais. */
 	function formatTime(hhmm) {
+		if (IS_ENGLISH) {
+			return String(hhmm);
+		}
 		var p = String(hhmm).split(':');
 		return parseInt(p[0], 10) + 'h' + (p[1] && p[1] !== '00' ? p[1] : '');
 	}
@@ -432,7 +443,7 @@
 					/* translators: %s: heure d'ouverture. */
 					? sprintf(__('Fermé · ouvre demain à %s', 'saito-store-locator'), formatTime(slots[0][0]))
 					/* translators: 1: jour de la semaine, 2: heure d'ouverture. */
-					: sprintf(__('Fermé · ouvre %1$s à %2$s', 'saito-store-locator'), DAY_NAMES[(now.day + k) % 7].toLowerCase(), formatTime(slots[0][0]));
+					: sprintf(__('Fermé · ouvre %1$s à %2$s', 'saito-store-locator'), inlineDayName((now.day + k) % 7), formatTime(slots[0][0]));
 				return { open: false, text: text };
 			}
 		}

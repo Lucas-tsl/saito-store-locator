@@ -29,6 +29,7 @@ function saito_sl_register_assets() {
 	wp_register_script( 'saito-sl-markercluster', $vendor . 'leaflet.markercluster/leaflet.markercluster-global.js', array( 'saito-sl-leaflet' ), '2.0.0', $footer );
 	wp_register_script( 'saito-sl', SAITO_SL_URL . 'assets/js/storelocator.js', array( 'saito-sl-markercluster', 'wp-i18n' ), saito_sl_asset_version( 'assets/js/storelocator.js' ), $footer );
 	wp_set_script_translations( 'saito-sl', 'saito-store-locator' );
+	saito_sl_translate_script( 'saito-sl' );
 
 	if ( is_singular() ) {
 		$post = get_post();
@@ -106,6 +107,7 @@ function saito_sl_front_config() {
 		),
 		'timezone'     => wp_timezone_string(),
 		'dayNames'     => saito_sl_day_names(),
+		'locale'       => saito_sl_is_english() ? str_replace( '_', '-', determine_locale() ) : 'fr-FR',
 		'filters'      => (bool) $s['filters'],
 		'brands'       => saito_sl_brands(),
 		'resultsCount' => (int) $s['results_count'],
@@ -306,6 +308,9 @@ function saito_sl_render_store_details( array $store, $id ) {
  * @return string
  */
 function saito_sl_format_slot( array $slot ) {
+	if ( saito_sl_is_english() ) {
+		return $slot[0] . ' – ' . $slot[1];
+	}
 	return str_replace( ':', 'h', $slot[0] ) . ' – ' . str_replace( ':', 'h', $slot[1] );
 }
 
