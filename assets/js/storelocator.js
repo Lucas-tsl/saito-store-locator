@@ -529,7 +529,7 @@
 		var preferred = memory.get('app');
 		var links = [
 			{ key: 'google', label: 'Google Maps', url: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) + (from ? '&origin=' + encodeURIComponent(from) : '') },
-			{ key: 'apple', label: 'Apple Plans', url: 'https://maps.apple.com/?daddr=' + encodeURIComponent(dest) + '&dirflg=d' + (from ? '&saddr=' + encodeURIComponent(from) : '') },
+			{ key: 'apple', label: __('Apple Plans', 'saito-store-locator'), url: 'https://maps.apple.com/?daddr=' + encodeURIComponent(dest) + '&dirflg=d' + (from ? '&saddr=' + encodeURIComponent(from) : '') },
 			{ key: 'waze', label: 'Waze', url: 'https://waze.com/ul?ll=' + encodeURIComponent(dest) + '&navigate=yes' }
 		];
 		return links.sort(function (a, b) {

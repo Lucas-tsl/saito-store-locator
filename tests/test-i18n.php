@@ -114,6 +114,10 @@ if ( ! $js_checked ) {
 	$failures[] = 'aucun texte trouvé dans les scripts';
 }
 
+// Description du plugin : WordPress la traduit sur la page Extensions.
+preg_match( '/^[ *]*Description:\s*(.+?)\s*$/m', file_get_contents( $root . '/saito-store-locator.php' ), $header );
+$used[ $header[1] ] = true;
+
 unset( $used[''] );
 foreach ( array_keys( $used ) as $string ) {
 	if ( ! isset( $dictionary[ $string ] ) ) {
