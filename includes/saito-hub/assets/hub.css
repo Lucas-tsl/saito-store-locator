@@ -41,8 +41,8 @@
 }
 
 .saito-hub-card.is-active {
-	border-color: #4555e0;
-	box-shadow: inset 4px 0 0 #4555e0;
+	border-color: #0b5d43;
+	box-shadow: inset 4px 0 0 #0b5d43;
 }
 
 .saito-hub-status {
@@ -51,7 +51,7 @@
 }
 
 .saito-hub-card.is-active .saito-hub-status {
-	color: #4555e0;
+	color: #0b5d43;
 	font-weight: 600;
 }
 
