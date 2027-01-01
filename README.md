@@ -1,3 +1,5 @@
+![Saito Store Locator](.wordpress-org/assets/banner-1544x500.png)
+
 # Saito Store Locator
 
 Plugin WordPress : carte des points de vente, avec recherche par ville, code
