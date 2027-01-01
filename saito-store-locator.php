@@ -45,6 +45,7 @@ function saito_sl_register_in_saito_hub( $plugins ) {
 	return $plugins;
 }
 
+require_once SAITO_SL_DIR . 'includes/i18n.php';
 require_once SAITO_SL_DIR . 'includes/settings.php';
 require_once SAITO_SL_DIR . 'includes/store.php';
 require_once SAITO_SL_DIR . 'includes/storage.php';
