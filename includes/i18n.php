@@ -150,6 +150,7 @@ function saito_sl_script_strings() {
 		'Le point de vente le plus proche de %2$s.' => 'Les %1$d points de vente les plus proches de %2$s.',
 		'%d point de vente affiché.' => '%d points de vente affichés.',
 		'%d point de vente dans cette zone.' => '%d points de vente dans cette zone.',
+		'Apple Plans' => '',
 	);
 }
 
@@ -379,5 +380,7 @@ function saito_sl_dictionary_en() {
 		'%d points de vente affichés.' => '%d stores displayed.',
 		'%d point de vente dans cette zone.' => '%d store in this area.',
 		'%d points de vente dans cette zone.' => '%d stores in this area.',
+		'Apple Plans' => 'Apple Maps',
+		'Carte des points de vente : recherche par ville, code postal, nom ou position, fiches magasin indexables, import CSV et synchronisation Google Sheets.' => 'Store map: search by city, postcode, name or location, indexable store pages, CSV import and Google Sheets sync.',
 	);
 }

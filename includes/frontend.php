@@ -228,7 +228,7 @@ function saito_sl_render_directions( array $store ) {
 	$dest  = $store['lat'] . ',' . $store['lng'];
 	$links = array(
 		'google' => array( 'Google Maps', 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $dest ) ),
-		'apple'  => array( 'Apple Plans', 'https://maps.apple.com/?daddr=' . rawurlencode( $dest ) . '&dirflg=d' ),
+		'apple'  => array( __( 'Apple Plans', 'saito-store-locator' ), 'https://maps.apple.com/?daddr=' . rawurlencode( $dest ) . '&dirflg=d' ),
 		'waze'   => array( 'Waze', 'https://waze.com/ul?ll=' . rawurlencode( $dest ) . '&navigate=yes' ),
 	);
 	$title = saito_sl_store_title( $store );
