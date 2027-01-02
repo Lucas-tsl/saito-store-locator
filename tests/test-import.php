@@ -59,10 +59,10 @@ $r = saito_sl_import_csv( "name,latitude,longitude\nNulle part,0,0\nTrop loin,95
 saito_sl_assert( 'coordonnées nulles ou hors limites rejetées', array( 0, 2 ), array( count( $r['stores'] ), $r['stats']['skipped'] ) );
 
 $r = saito_sl_import_csv( '<!DOCTYPE html><html>Connexion Google</html>', false );
-saito_sl_assert( 'page de connexion Google détectée', true, false !== strpos( $r['fatal'], 'page web' ) );
+saito_sl_assert( 'page de connexion Google détectée', true, false !== strpos( $r['fatal'], 'web page' ) );
 $r = saito_sl_import_csv( "ville,cp\nParis,75001\n", false );
-saito_sl_assert( 'en-tête invalide bloquant', true, false !== strpos( $r['fatal'], 'Colonnes obligatoires' ) );
+saito_sl_assert( 'en-tête invalide bloquant', true, false !== strpos( $r['fatal'], 'Required columns' ) );
 $r = saito_sl_import_csv( '', false );
-saito_sl_assert( 'fichier vide bloquant', 'Le fichier est vide.', $r['fatal'] );
+saito_sl_assert( 'fichier vide bloquant', 'The file is empty.', $r['fatal'] );
 
 saito_sl_done();

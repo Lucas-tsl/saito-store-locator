@@ -92,7 +92,7 @@ function saito_sl_parse_csv( $content ) {
 
 	$content = (string) $content;
 	if ( strlen( $content ) > SAITO_SL_MAX_CSV_BYTES ) {
-		$result['fatal'] = __( 'Le fichier dépasse 5 Mo.', 'saito-store-locator' );
+		$result['fatal'] = __( 'The file is larger than 5 MB.', 'saito-store-locator' );
 		return $result;
 	}
 
@@ -103,11 +103,11 @@ function saito_sl_parse_csv( $content ) {
 	$content = preg_replace( '/^\xEF\xBB\xBF/', '', $content );
 
 	if ( '' === trim( $content ) ) {
-		$result['fatal'] = __( 'Le fichier est vide.', 'saito-store-locator' );
+		$result['fatal'] = __( 'The file is empty.', 'saito-store-locator' );
 		return $result;
 	}
 	if ( preg_match( '/^\s*<(!doctype|html)/i', $content ) ) {
-		$result['fatal'] = __( 'Le contenu reçu est une page web et non un CSV : vérifiez que la feuille Google Sheets est partagée en lecture (« Tous les utilisateurs disposant du lien »).', 'saito-store-locator' );
+		$result['fatal'] = __( 'The content received is a web page, not a CSV: check that the Google Sheets sheet is shared for viewing ("Anyone with the link").', 'saito-store-locator' );
 		return $result;
 	}
 
@@ -130,7 +130,7 @@ function saito_sl_parse_csv( $content ) {
 	$raw_headers = fgetcsv( $handle, 0, $delimiter, '"', '' );
 	if ( ! is_array( $raw_headers ) ) {
 		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		$result['fatal'] = __( 'Impossible de lire la ligne d\'en-tête.', 'saito-store-locator' );
+		$result['fatal'] = __( 'Unable to read the header row.', 'saito-store-locator' );
 		return $result;
 	}
 
@@ -152,7 +152,7 @@ function saito_sl_parse_csv( $content ) {
 			'lng'  => 'longitude',
 		);
 		/* translators: %s: liste des colonnes manquantes. */
-		$result['fatal'] = sprintf( __( 'Colonnes obligatoires absentes de la 1ère ligne : %s. La première ligne du fichier ne doit pas être modifiée.', 'saito-store-locator' ), implode( ', ', array_intersect_key( $labels, array_flip( $missing ) ) ) );
+		$result['fatal'] = sprintf( __( 'Required columns missing from the first row: %s. The first row of the file must not be changed.', 'saito-store-locator' ), implode( ', ', array_intersect_key( $labels, array_flip( $missing ) ) ) );
 		return $result;
 	}
 
@@ -164,7 +164,7 @@ function saito_sl_parse_csv( $content ) {
 			continue; // Ligne vide.
 		}
 		if ( count( $data ) > $header_count ) {
-			$result['issues'][] = saito_sl_issue( $line, isset( $data[0] ) ? $data[0] : '', __( 'Ligne ignorée : plus de colonnes que l\'en-tête (virgule ou guillemet en trop ?).', 'saito-store-locator' ) );
+			$result['issues'][] = saito_sl_issue( $line, isset( $data[0] ) ? $data[0] : '', __( 'Row skipped: more columns than the header (extra comma or quotation mark?).', 'saito-store-locator' ) );
 			continue;
 		}
 		$row = array( '_line' => $line );
@@ -245,7 +245,7 @@ function saito_sl_import_rows( array $rows, $geocode = true ) {
 		}
 
 		if ( '' === $name ) {
-			$issues[] = saito_sl_issue( $line, '', __( 'Ligne ignorée : nom du magasin manquant.', 'saito-store-locator' ) );
+			$issues[] = saito_sl_issue( $line, '', __( 'Row skipped: store name missing.', 'saito-store-locator' ) );
 			++$stats['skipped'];
 			continue;
 		}
@@ -272,7 +272,7 @@ function saito_sl_import_rows( array $rows, $geocode = true ) {
 		if ( '' !== $store['hours_text'] ) {
 			$store['hours'] = saito_sl_parse_hours( $store['hours_text'] );
 			if ( null === $store['hours'] ) {
-				$issues[] = saito_sl_issue( $line, $name, __( 'Horaires affichés tels quels (format non reconnu pour le calcul « Ouvert maintenant ») : ', 'saito-store-locator' ) . $store['hours_text'], 'warning' );
+				$issues[] = saito_sl_issue( $line, $name, __( 'Opening hours displayed as is (format not recognized for the "Open now" calculation): ', 'saito-store-locator' ) . $store['hours_text'], 'warning' );
 			}
 		}
 
@@ -294,7 +294,7 @@ function saito_sl_import_rows( array $rows, $geocode = true ) {
 				$found = saito_sl_geocode( $address );
 			}
 			if ( ! $found ) {
-				$reason   = $is_france ? __( 'Ligne ignorée : coordonnées manquantes ou invalides, et adresse introuvable automatiquement.', 'saito-store-locator' ) : __( 'Ligne ignorée : coordonnées manquantes ou invalides (géocodage automatique disponible uniquement pour la France).', 'saito-store-locator' );
+				$reason   = $is_france ? __( 'Row skipped: coordinates missing or invalid, and address could not be found automatically.', 'saito-store-locator' ) : __( 'Row skipped: coordinates missing or invalid (automatic geocoding only available for France).', 'saito-store-locator' );
 				$issues[] = saito_sl_issue( $line, $name, $reason );
 				++$stats['skipped'];
 				continue;
@@ -302,7 +302,7 @@ function saito_sl_import_rows( array $rows, $geocode = true ) {
 			list( $lat, $lng ) = $found;
 			++$stats['geocoded'];
 			/* translators: 1: latitude, 2: longitude. */
-			$issues[] = saito_sl_issue( $line, $name, sprintf( __( 'Coordonnées calculées automatiquement à partir de l\'adresse (%1$s, %2$s) : vérifiez la position sur la carte.', 'saito-store-locator' ), $lat, $lng ), 'warning' );
+			$issues[] = saito_sl_issue( $line, $name, sprintf( __( 'Coordinates calculated automatically from the address (%1$s, %2$s): check the position on the map.', 'saito-store-locator' ), $lat, $lng ), 'warning' );
 		}
 
 		$store['lat'] = $lat;
@@ -310,14 +310,14 @@ function saito_sl_import_rows( array $rows, $geocode = true ) {
 
 		$key = strtolower( $name ) . '|' . $lat . '|' . $lng;
 		if ( isset( $seen[ $key ] ) ) {
-			$issues[] = saito_sl_issue( $line, $name, __( 'Ligne ignorée : doublon de la ligne ', 'saito-store-locator' ) . $seen[ $key ] . '.' );
+			$issues[] = saito_sl_issue( $line, $name, __( 'Row skipped: duplicate of row ', 'saito-store-locator' ) . $seen[ $key ] . '.' );
 			++$stats['skipped'];
 			continue;
 		}
 		$seen[ $key ] = $line;
 
 		if ( '' === $store['postcode'] || '' === $store['city'] ) {
-			$issues[] = saito_sl_issue( $line, $name, __( 'Code postal ou ville manquant : le magasin ne sera pas trouvé par la recherche sur sa commune.', 'saito-store-locator' ), 'warning' );
+			$issues[] = saito_sl_issue( $line, $name, __( 'Postcode or city missing: the store will not be found when searching for its town.', 'saito-store-locator' ), 'warning' );
 		}
 
 		$stores[] = $store;
@@ -361,7 +361,7 @@ function saito_sl_import_csv( $content, $geocode = true ) {
 	$result['issues']           = array_merge( $parsed['issues'], $result['issues'] );
 	$result['stats']['rows']   += count( $parsed['issues'] );
 	$result['stats']['skipped'] += count( $parsed['issues'] );
-	$result['fatal']            = 0 === count( $result['stores'] ) ? __( 'Aucun magasin valide dans le fichier.', 'saito-store-locator' ) : '';
+	$result['fatal']            = 0 === count( $result['stores'] ) ? __( 'No valid stores in the file.', 'saito-store-locator' ) : '';
 
 	usort(
 		$result['issues'],

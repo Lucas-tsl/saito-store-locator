@@ -65,7 +65,7 @@ function saito_sl_sanitize_settings( $input ) {
 		if ( $url ) {
 			$clean['sheet_url'] = $url;
 		} elseif ( function_exists( 'add_settings_error' ) ) {
-			add_settings_error( SAITO_SL_OPTION, 'saito_sl_sheet_url', __( 'L\'adresse de la feuille Google Sheets doit être une URL https valide.', 'saito-store-locator' ) );
+			add_settings_error( SAITO_SL_OPTION, 'saito_sl_sheet_url', __( 'The Google Sheets address must be a valid https URL.', 'saito-store-locator' ) );
 		}
 	}
 
@@ -77,7 +77,7 @@ function saito_sl_sanitize_settings( $input ) {
 	if ( ! empty( $input['alert_email'] ) ) {
 		$clean['alert_email'] = (string) sanitize_email( $input['alert_email'] );
 		if ( '' === $clean['alert_email'] && function_exists( 'add_settings_error' ) ) {
-			add_settings_error( SAITO_SL_OPTION, 'saito_sl_alert_email', __( 'L\'adresse e-mail d\'alerte n\'est pas valide.', 'saito-store-locator' ) );
+			add_settings_error( SAITO_SL_OPTION, 'saito_sl_alert_email', __( 'The alert email address is not valid.', 'saito-store-locator' ) );
 		}
 	}
 	$clean['filters']   = ! empty( $input['filters'] ) ? 1 : 0;
