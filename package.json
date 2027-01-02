@@ -1,6 +1,6 @@
 {
   "name": "saito-store-locator",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": true,
   "description": "Carte des points de vente avec recherche par ville, code postal ou position, fiches magasin indexables, import CSV et synchronisation Google Sheets.",
   "scripts": {
