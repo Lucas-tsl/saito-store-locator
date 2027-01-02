@@ -162,6 +162,17 @@ foreach ( array( 0 => 'singulier', 1 => 'singulier', 2 => 'pluriel' ) as $number
 	}
 }
 
+// Hors du français, la forme choisie par WordPress ne change pas : « 0 items » en anglais.
+foreach ( array( 'en_US', 'de_DE' ) as $locale ) {
+	foreach ( $plural_pairs as $pair ) {
+		foreach ( array( $pair[1], $pair[0], $pair[1] ) as $number => $source ) {
+			if ( saito_sl_translate_plural( $source, $pair[0], $pair[1], $number, 'saito-store-locator' ) !== $source ) {
+				$failures[] = "$locale, forme modifiée pour $number : " . $pair[0];
+			}
+		}
+	}
+}
+
 if ( $failures ) {
 	fwrite( STDERR, implode( "\n", $failures ) . "\n\n" . count( $failures ) . " échec(s).\n" );
 	exit( 1 );

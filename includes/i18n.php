@@ -44,7 +44,8 @@ function saito_sl_translate( $translation, $text, $domain ) {
 
 add_filter( 'ngettext', 'saito_sl_translate_plural', 10, 5 );
 /**
- * Traduit un texte au singulier ou au pluriel. En français, 0 et 1 sont au singulier.
+ * Traduit un texte au singulier ou au pluriel. En français, 0 et 1 sont au
+ * singulier ; dans les autres langues, WordPress a déjà choisi la bonne forme.
  *
  * @param string $translation Traduction trouvée par WordPress, ou texte d'origine.
  * @param string $single      Singulier d'origine.
@@ -54,7 +55,7 @@ add_filter( 'ngettext', 'saito_sl_translate_plural', 10, 5 );
  * @return string
  */
 function saito_sl_translate_plural( $translation, $single, $plural, $number, $domain ) {
-	if ( 'saito-store-locator' !== $domain || ! in_array( $translation, array( $single, $plural ), true ) ) {
+	if ( 'saito-store-locator' !== $domain || ! in_array( $translation, array( $single, $plural ), true ) || ! saito_sl_is_french() ) {
 		return $translation;
 	}
 	$text = abs( (int) $number ) < 2 ? $single : $plural;
