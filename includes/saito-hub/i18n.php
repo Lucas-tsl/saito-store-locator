@@ -58,6 +58,7 @@ function saito_hub_dictionary_en() {
 		'Actif — version %s' => 'Active — version %s',
 		'Non installé ou inactif' => 'Not installed or inactive',
 		'Réglages' => 'Settings',
+		'Offrir un café' => 'Buy me a coffee',
 		'Voir sur WordPress.org' => 'View on WordPress.org',
 		'Saito : le CSS additionnel de l\'ancienne page Saito > Outils a été déplacé dans le CSS additionnel de WordPress (Apparence > Personnaliser > CSS additionnel, ou Éditeur > Styles).' => 'Saito: the additional CSS from the former Saito > Tools page has been moved to the WordPress additional CSS (Appearance > Customize > Additional CSS, or Editor > Styles).',
 		'Saito : le JavaScript additionnel n\'est plus ajouté à votre site.' => 'Saito: the additional JavaScript is no longer added to your site.',
