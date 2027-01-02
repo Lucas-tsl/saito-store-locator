@@ -95,10 +95,10 @@ function saito_sl_store_seo_title( array $store ) {
 	$city  = saito_sl_title_case( $store['city'] );
 	if ( $city && false === stripos( remove_accents( $title ), remove_accents( $city ) ) ) {
 		/* translators: 1: nom du magasin, 2: ville. */
-		$title = sprintf( __( '%1$s à %2$s', 'saito-store-locator' ), $title, $city );
+		$title = sprintf( __( '%1$s at %2$s', 'saito-store-locator' ), $title, $city );
 	}
 	/* translators: %s: nom du magasin. */
-	return sprintf( __( '%s : adresse, horaires et téléphone', 'saito-store-locator' ), $title );
+	return sprintf( __( '%s: address, opening hours and phone number', 'saito-store-locator' ), $title );
 }
 
 /**
@@ -111,14 +111,14 @@ function saito_sl_store_seo_description( array $store ) {
 	$parts = array( saito_sl_store_title( $store ) . ', ' . saito_sl_store_address( $store ) . '.' );
 	if ( ! empty( $store['hours_text'] ) ) {
 		/* translators: %s: horaires d'ouverture. */
-		$parts[] = sprintf( __( 'Horaires : %s.', 'saito-store-locator' ), preg_replace( '/\s*\n\s*/', ', ', $store['hours_text'] ) );
+		$parts[] = sprintf( __( 'Opening hours: %s.', 'saito-store-locator' ), preg_replace( '/\s*\n\s*/', ', ', $store['hours_text'] ) );
 	}
 	if ( ! empty( $store['phone'] ) ) {
 		/* translators: %s: numéro de téléphone. */
-		$parts[] = sprintf( __( 'Tél. %s.', 'saito-store-locator' ), saito_sl_format_phone( $store['phone'] ) );
+		$parts[] = sprintf( __( 'Phone: %s.', 'saito-store-locator' ), saito_sl_format_phone( $store['phone'] ) );
 	}
 	/* translators: %s: marque vendue (nom du site par défaut). */
-	$parts[] = sprintf( __( 'Revendeur %s : itinéraire et informations pratiques.', 'saito-store-locator' ), saito_sl_own_brand() );
+	$parts[] = sprintf( __( '%s retailer: directions and practical information.', 'saito-store-locator' ), saito_sl_own_brand() );
 	return wp_html_excerpt( implode( ' ', $parts ), 300, '…' );
 }
 

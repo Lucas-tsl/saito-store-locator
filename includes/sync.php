@@ -34,7 +34,7 @@ function saito_sl_reschedule_sync() {
 function saito_sl_fetch_sheet() {
 	$settings = saito_sl_get_settings();
 	if ( empty( $settings['sheet_url'] ) ) {
-		return new WP_Error( 'saito_sl_no_url', __( 'Aucune feuille Google Sheets n\'est configurée (onglet Paramètres).', 'saito-store-locator' ) );
+		return new WP_Error( 'saito_sl_no_url', __( 'No Google Sheets sheet is configured (Settings tab).', 'saito-store-locator' ) );
 	}
 
 	$response = wp_safe_remote_get(
@@ -46,13 +46,13 @@ function saito_sl_fetch_sheet() {
 		)
 	);
 	if ( is_wp_error( $response ) ) {
-		return new WP_Error( 'saito_sl_http', __( 'Impossible de joindre la feuille Google Sheets : ', 'saito-store-locator' ) . $response->get_error_message() );
+		return new WP_Error( 'saito_sl_http', __( 'Unable to reach the Google Sheets sheet: ', 'saito-store-locator' ) . $response->get_error_message() );
 	}
 	$code = wp_remote_retrieve_response_code( $response );
 	if ( 200 !== $code ) {
-		$hint = in_array( $code, array( 401, 403, 404 ), true ) ? ' ' . __( 'Vérifiez que la feuille est partagée en lecture (« Tous les utilisateurs disposant du lien »).', 'saito-store-locator' ) : '';
+		$hint = in_array( $code, array( 401, 403, 404 ), true ) ? ' ' . __( 'Check that the sheet is shared for viewing ("Anyone with the link").', 'saito-store-locator' ) : '';
 		/* translators: %d: code de réponse HTTP. */
-		return new WP_Error( 'saito_sl_http_code', sprintf( __( 'La feuille Google Sheets a répondu avec le code %d.', 'saito-store-locator' ), $code ) . $hint );
+		return new WP_Error( 'saito_sl_http_code', sprintf( __( 'The Google Sheets sheet responded with code %d.', 'saito-store-locator' ), $code ) . $hint );
 	}
 	return wp_remote_retrieve_body( $response );
 }
@@ -91,14 +91,14 @@ function saito_sl_sync_failed( $message ) {
 		return;
 	}
 	/* translators: %s: nom du site. */
-	$subject = sprintf( __( '[%s] Échec de la synchronisation des magasins', 'saito-store-locator' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
-	$body    = __( 'La mise à jour automatique des magasins depuis la feuille Google Sheets a échoué.', 'saito-store-locator' ) . "\n\n"
+	$subject = sprintf( __( '[%s] Store sync failed', 'saito-store-locator' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
+	$body    = __( 'The automatic update of stores from the Google Sheets sheet failed.', 'saito-store-locator' ) . "\n\n"
 		/* translators: %s: raison de l'échec. */
-		. sprintf( __( 'Raison : %s', 'saito-store-locator' ), $message ) . "\n\n"
-		. __( 'La liste actuellement en ligne n\'a pas été modifiée.', 'saito-store-locator' ) . "\n\n"
+		. sprintf( __( 'Reason: %s', 'saito-store-locator' ), $message ) . "\n\n"
+		. __( 'The list currently live has not been changed.', 'saito-store-locator' ) . "\n\n"
 		/* translators: %s: adresse de la page d'administration des magasins. */
-		. sprintf( __( 'Voir le détail et relancer la synchronisation : %s', 'saito-store-locator' ), admin_url( 'admin.php?page=saito-store-locator' ) ) . "\n\n"
-		. __( 'Vous recevrez au plus une alerte par jour tant que le problème persiste.', 'saito-store-locator' ) . "\n";
+		. sprintf( __( 'View details and run the sync again: %s', 'saito-store-locator' ), admin_url( 'admin.php?page=saito-store-locator' ) ) . "\n\n"
+		. __( 'You will receive at most one alert per day while the problem persists.', 'saito-store-locator' ) . "\n";
 	if ( wp_mail( $to, $subject, $body ) ) {
 		update_option( 'saito_sl_last_alert', time(), false );
 	}
@@ -116,7 +116,7 @@ function saito_sl_cron_sync() {
 
 	$result = saito_sl_import_csv( $content );
 	if ( $result['fatal'] ) {
-		saito_sl_sync_failed( $result['fatal'] . ' ' . __( 'La liste actuelle a été conservée.', 'saito-store-locator' ) );
+		saito_sl_sync_failed( $result['fatal'] . ' ' . __( 'The current list has been kept.', 'saito-store-locator' ) );
 		return;
 	}
 
@@ -125,7 +125,7 @@ function saito_sl_cron_sync() {
 	if ( $current > 0 && $new < $current * SAITO_SL_SYNC_MIN_RATIO ) {
 		saito_sl_sync_failed(
 			/* translators: 1: nombre de magasins dans la feuille, 2: nombre de magasins en ligne. */
-			sprintf( __( 'La feuille ne contient plus que %1$d magasins valides contre %2$d actuellement : synchronisation automatique bloquée par sécurité. Vérifiez la feuille puis lancez « Synchroniser maintenant » pour valider manuellement.', 'saito-store-locator' ), $new, $current )
+			sprintf( __( 'The sheet now contains only %1$d valid stores compared with %2$d currently: automatic sync blocked for safety. Check the sheet, then click "Sync now" to confirm manually.', 'saito-store-locator' ), $new, $current )
 		);
 		return;
 	}
@@ -140,10 +140,10 @@ function saito_sl_cron_sync() {
 	delete_option( 'saito_sl_last_alert' );
 	if ( $skipped ) {
 		/* translators: 1: nombre de magasins importés, 2: nombre de lignes ignorées. */
-		$status = sprintf( __( '%1$d magasins importés, %2$d lignes ignorées (lancez « Synchroniser maintenant » pour voir le détail).', 'saito-store-locator' ), $new, $skipped );
+		$status = sprintf( __( '%1$d stores imported, %2$d rows skipped (click "Sync now" to see the details).', 'saito-store-locator' ), $new, $skipped );
 	} else {
 		/* translators: %d: nombre de magasins importés. */
-		$status = sprintf( __( '%d magasins importés.', 'saito-store-locator' ), $new );
+		$status = sprintf( __( '%d stores imported.', 'saito-store-locator' ), $new );
 	}
 	saito_sl_set_sync_status( true, $status );
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Textes anglais : chaque texte du code doit avoir sa traduction dans
+ * Textes français : chaque texte du code doit avoir sa traduction dans
  * includes/i18n.php, avec les mêmes marqueurs (%s, {amount}, balises).
  * Sans WordPress : php tests/test-i18n.php
  *
@@ -72,7 +72,7 @@ function saito_sl_test_placeholders( $text ) {
 }
 
 $skip         = '#/(includes/saito-hub|tests|vendor|node_modules|build)/#';
-$dictionary   = saito_sl_dictionary_en();
+$dictionary   = saito_sl_dictionary_fr();
 $failures     = array();
 $used         = array();
 $plural_pairs = array();
@@ -124,39 +124,51 @@ foreach ( array_keys( $used ) as $string ) {
 		$failures[] = 'sans traduction : ' . $string;
 	}
 }
-foreach ( $dictionary as $french => $english ) {
-	if ( ! isset( $used[ $french ] ) ) {
-		$failures[] = 'plus utilisé dans le code : ' . $french;
+foreach ( $dictionary as $english => $french ) {
+	if ( ! isset( $used[ $english ] ) ) {
+		$failures[] = 'plus utilisé dans le code : ' . $english;
 	}
 	if ( saito_sl_test_placeholders( $french ) !== saito_sl_test_placeholders( $english ) ) {
-		$failures[] = 'marqueurs différents : ' . $french;
+		$failures[] = 'marqueurs différents : ' . $english;
 	}
 }
 
-// Le filtre ne traduit qu'en anglais, que ce text domain, et laisse passer une autre traduction.
-$french  = array_key_first( array_diff_assoc( $dictionary, array_combine( array_keys( $dictionary ), array_keys( $dictionary ) ) ) );
-$english = $dictionary[ $french ];
+// Le filtre ne traduit qu'en français, que ce text domain, et laisse passer une autre traduction.
+$english = array_key_first( array_diff_assoc( $dictionary, array_combine( array_keys( $dictionary ), array_keys( $dictionary ) ) ) );
+$french  = $dictionary[ $english ];
 $cases   = array(
-	array( 'fr_FR', $french, 'saito-store-locator', $french ),
-	array( 'en_US', $french, 'saito-store-locator', $english ),
-	array( 'en_GB', $french, 'saito-store-locator', $english ),
-	array( 'en_US', $french, 'autre-domaine', $french ),
-	array( 'en_US', 'Autre traduction', 'saito-store-locator', 'Autre traduction' ),
+	array( 'en_US', $english, 'saito-store-locator', $english ),
+	array( 'fr_FR', $english, 'saito-store-locator', $french ),
+	array( 'fr_CA', $english, 'saito-store-locator', $french ),
+	array( 'de_DE', $english, 'saito-store-locator', $english ),
+	array( 'fr_FR', $english, 'autre-domaine', $english ),
+	array( 'fr_FR', 'Autre traduction', 'saito-store-locator', 'Autre traduction' ),
 );
 foreach ( $cases as $case ) {
 	$locale = $case[0];
-	if ( saito_sl_translate( $case[1], $french, $case[2] ) !== $case[3] ) {
+	if ( saito_sl_translate( $case[1], $english, $case[2] ) !== $case[3] ) {
 		$failures[] = 'filtre : ' . implode( ' | ', $case );
 	}
 }
 
-$locale = 'en_US';
-foreach ( array( 0 => 'pluriel', 1 => 'singulier', 2 => 'pluriel' ) as $number => $form ) {
+$locale = 'fr_FR';
+foreach ( array( 0 => 'singulier', 1 => 'singulier', 2 => 'pluriel' ) as $number => $form ) {
 	foreach ( $plural_pairs as $pair ) {
-		$source   = 1 === $number ? $pair[0] : $pair[1];
+		$source   = $number < 2 ? $pair[0] : $pair[1];
 		$expected = $dictionary[ $source ] ?? null;
 		if ( saito_sl_translate_plural( $source, $pair[0], $pair[1], $number, 'saito-store-locator' ) !== $expected ) {
 			$failures[] = "$form attendu pour $number : " . $pair[0];
+		}
+	}
+}
+
+// Hors du français, la forme choisie par WordPress ne change pas : « 0 items » en anglais.
+foreach ( array( 'en_US', 'de_DE' ) as $locale ) {
+	foreach ( $plural_pairs as $pair ) {
+		foreach ( array( $pair[1], $pair[0], $pair[1] ) as $number => $source ) {
+			if ( saito_sl_translate_plural( $source, $pair[0], $pair[1], $number, 'saito-store-locator' ) !== $source ) {
+				$failures[] = "$locale, forme modifiée pour $number : " . $pair[0];
+			}
 		}
 	}
 }
@@ -165,4 +177,4 @@ if ( $failures ) {
 	fwrite( STDERR, implode( "\n", $failures ) . "\n\n" . count( $failures ) . " échec(s).\n" );
 	exit( 1 );
 }
-echo 'OK : ' . count( $used ) . " textes traduits en anglais.\n";
+echo 'OK : ' . count( $used ) . " textes traduits en français.\n";

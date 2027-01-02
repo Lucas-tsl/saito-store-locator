@@ -83,14 +83,14 @@ function saito_sl_front_config() {
 	if ( '' !== $s['apikey'] ) {
 		$tiles = array(
 			'url'         => 'https://api.maptiler.com/maps/basic-v2/{z}/{x}/{y}.png?key=' . rawurlencode( $s['apikey'] ),
-			'attribution' => '<a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; ' . esc_html__( 'les contributeurs OpenStreetMap', 'saito-store-locator' ) . '</a>',
+			'attribution' => '<a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; ' . esc_html__( 'OpenStreetMap contributors', 'saito-store-locator' ) . '</a>',
 			'tileSize'    => 512,
 			'zoomOffset'  => -1,
 		);
 	} else {
 		$tiles = array(
 			'url'         => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-			'attribution' => '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; ' . esc_html__( 'les contributeurs OpenStreetMap', 'saito-store-locator' ) . '</a>',
+			'attribution' => '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; ' . esc_html__( 'OpenStreetMap contributors', 'saito-store-locator' ) . '</a>',
 			'tileSize'    => 256,
 			'zoomOffset'  => 0,
 		);
@@ -103,11 +103,11 @@ function saito_sl_front_config() {
 		'queryVar'     => SAITO_SL_QUERY_VAR,
 		'labels'       => array(
 			'signature'  => saito_sl_highlight_label(),
-			'otherBrand' => __( 'Autres', 'saito-store-locator' ),
+			'otherBrand' => __( 'Others', 'saito-store-locator' ),
 		),
 		'timezone'     => wp_timezone_string(),
 		'dayNames'     => saito_sl_day_names(),
-		'locale'       => saito_sl_is_english() ? str_replace( '_', '-', determine_locale() ) : 'fr-FR',
+		'locale'       => saito_sl_is_french() ? 'fr-FR' : str_replace( '_', '-', determine_locale() ),
 		'filters'      => (bool) $s['filters'],
 		'brands'       => saito_sl_brands(),
 		'resultsCount' => (int) $s['results_count'],
@@ -162,51 +162,51 @@ function saito_sl_shortcode( $atts ) {
 	?>
 	<div class="saito-sl saito-sl--<?php echo esc_attr( $theme . $align ); ?>" id="<?php echo esc_attr( $id ); ?>" data-results="<?php echo (int) $results; ?>" data-page-url="<?php echo esc_url( get_permalink() ); ?>"<?php echo $current ? ' data-open-store="' . esc_attr( $current['slug'] ) . '"' : ''; ?>>
 		<div class="saito-sl__search" role="search">
-			<label class="saito-sl__label" for="<?php echo esc_attr( $id ); ?>-input"><?php esc_html_e( 'Trouver un point de vente', 'saito-store-locator' ); ?></label>
+			<label class="saito-sl__label" for="<?php echo esc_attr( $id ); ?>-input"><?php esc_html_e( 'Find a store', 'saito-store-locator' ); ?></label>
 			<div class="saito-sl__bar">
 				<div class="saito-sl__field">
-					<input id="<?php echo esc_attr( $id ); ?>-input" class="saito-sl__input" type="search" placeholder="<?php esc_attr_e( 'Ville, code postal ou nom d\'un magasin', 'saito-store-locator' ); ?>" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="<?php echo esc_attr( $id ); ?>-listbox">
+					<input id="<?php echo esc_attr( $id ); ?>-input" class="saito-sl__input" type="search" placeholder="<?php esc_attr_e( 'City, postcode or store name', 'saito-store-locator' ); ?>" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="<?php echo esc_attr( $id ); ?>-listbox">
 					<ul id="<?php echo esc_attr( $id ); ?>-listbox" class="saito-sl__suggestions" role="listbox" aria-label="<?php esc_attr_e( 'Suggestions', 'saito-store-locator' ); ?>" hidden></ul>
 				</div>
 				<button type="button" class="saito-sl__locate">
 					<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 3h-2.07A7 7 0 0 0 13 5.07V3h-2v2.07A7 7 0 0 0 5.07 11H3v2h2.07A7 7 0 0 0 11 18.93V21h2v-2.07A7 7 0 0 0 18.93 13H21v-2Zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>
-					<span><?php esc_html_e( 'Autour de moi', 'saito-store-locator' ); ?></span>
+					<span><?php esc_html_e( 'Near me', 'saito-store-locator' ); ?></span>
 				</button>
 			</div>
-			<div class="saito-sl__views" role="group" aria-label="<?php esc_attr_e( 'Affichage', 'saito-store-locator' ); ?>">
-				<button type="button" class="saito-sl__view" data-view="map" aria-pressed="true"><?php esc_html_e( 'Carte', 'saito-store-locator' ); ?></button>
-				<button type="button" class="saito-sl__view" data-view="list" aria-pressed="false"><?php esc_html_e( 'Liste', 'saito-store-locator' ); ?></button>
+			<div class="saito-sl__views" role="group" aria-label="<?php esc_attr_e( 'Display', 'saito-store-locator' ); ?>">
+				<button type="button" class="saito-sl__view" data-view="map" aria-pressed="true"><?php esc_html_e( 'Map', 'saito-store-locator' ); ?></button>
+				<button type="button" class="saito-sl__view" data-view="list" aria-pressed="false"><?php esc_html_e( 'List', 'saito-store-locator' ); ?></button>
 			</div>
 		</div>
-		<div class="saito-sl__filters" role="group" aria-label="<?php esc_attr_e( 'Filtrer les points de vente', 'saito-store-locator' ); ?>" hidden></div>
+		<div class="saito-sl__filters" role="group" aria-label="<?php esc_attr_e( 'Filter stores', 'saito-store-locator' ); ?>" hidden></div>
 		<p class="saito-sl__status" role="status" aria-live="polite"></p>
 		<div class="saito-sl__body">
-			<div class="saito-sl__map" role="region" aria-label="<?php esc_attr_e( 'Carte des points de vente', 'saito-store-locator' ); ?>"></div>
-			<section class="saito-sl__panel" id="<?php echo esc_attr( $id ); ?>-panel" aria-label="<?php esc_attr_e( 'Liste des points de vente', 'saito-store-locator' ); ?>">
+			<div class="saito-sl__map" role="region" aria-label="<?php esc_attr_e( 'Store map', 'saito-store-locator' ); ?>"></div>
+			<section class="saito-sl__panel" id="<?php echo esc_attr( $id ); ?>-panel" aria-label="<?php esc_attr_e( 'Store list', 'saito-store-locator' ); ?>">
 				<header class="saito-sl__panel-head">
-					<p class="saito-sl__panel-title"><?php esc_html_e( 'Points de vente', 'saito-store-locator' ); ?></p>
+					<p class="saito-sl__panel-title"><?php esc_html_e( 'Stores', 'saito-store-locator' ); ?></p>
 					<button type="button" class="saito-sl__panel-toggle" aria-controls="<?php echo esc_attr( $id ); ?>-panel" aria-expanded="true">
-						<span class="saito-sl__panel-toggle-label"><?php esc_html_e( 'Masquer la liste', 'saito-store-locator' ); ?></span>
+						<span class="saito-sl__panel-toggle-label"><?php esc_html_e( 'Hide the list', 'saito-store-locator' ); ?></span>
 						<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
 					</button>
 				</header>
-				<p class="saito-sl__empty"><?php esc_html_e( 'Saisissez votre ville ou utilisez « Autour de moi » pour trouver les points de vente les plus proches.', 'saito-store-locator' ); ?></p>
-				<ol class="saito-sl__results" aria-label="<?php esc_attr_e( 'Points de vente les plus proches', 'saito-store-locator' ); ?>"></ol>
+				<p class="saito-sl__empty"><?php esc_html_e( 'Enter your city or use "Near me" to find the nearest stores.', 'saito-store-locator' ); ?></p>
+				<ol class="saito-sl__results" aria-label="<?php esc_attr_e( 'Nearest stores', 'saito-store-locator' ); ?>"></ol>
 			</section>
 			<button type="button" class="saito-sl__panel-open" aria-controls="<?php echo esc_attr( $id ); ?>-panel" hidden>
 				<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>
-				<span><?php esc_html_e( 'Afficher la liste', 'saito-store-locator' ); ?></span>
+				<span><?php esc_html_e( 'Show the list', 'saito-store-locator' ); ?></span>
 			</button>
 		</div>
 		<dialog class="saito-sl__modal" id="<?php echo esc_attr( $id ); ?>-modal" aria-labelledby="<?php echo esc_attr( $id ); ?>-modal-title"<?php echo $current ? ' open' : ''; ?>>
 			<div class="saito-sl__modal-inner">
-				<button type="button" class="saito-sl__modal-close" aria-label="<?php esc_attr_e( 'Fermer la fiche', 'saito-store-locator' ); ?>">
+				<button type="button" class="saito-sl__modal-close" aria-label="<?php esc_attr_e( 'Close store details', 'saito-store-locator' ); ?>">
 					<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
 				</button>
 				<div class="saito-sl__modal-body"><?php echo $current ? saito_sl_render_store_details( $current, $id ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans la fonction. ?></div>
 			</div>
 		</dialog>
-		<noscript><p><?php esc_html_e( 'Activez JavaScript pour afficher la carte des points de vente.', 'saito-store-locator' ); ?></p></noscript>
+		<noscript><p><?php esc_html_e( 'Enable JavaScript to display the store map.', 'saito-store-locator' ); ?></p></noscript>
 	</div>
 	<?php
 	$html = ob_get_clean();
@@ -228,16 +228,16 @@ function saito_sl_render_directions( array $store ) {
 	$dest  = $store['lat'] . ',' . $store['lng'];
 	$links = array(
 		'google' => array( 'Google Maps', 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $dest ) ),
-		'apple'  => array( __( 'Apple Plans', 'saito-store-locator' ), 'https://maps.apple.com/?daddr=' . rawurlencode( $dest ) . '&dirflg=d' ),
+		'apple'  => array( __( 'Apple Maps', 'saito-store-locator' ), 'https://maps.apple.com/?daddr=' . rawurlencode( $dest ) . '&dirflg=d' ),
 		'waze'   => array( 'Waze', 'https://waze.com/ul?ll=' . rawurlencode( $dest ) . '&navigate=yes' ),
 	);
 	$title = saito_sl_store_title( $store );
 	/* translators: %s: nom du magasin. */
-	$label = sprintf( __( 'J\'y vais : choisir l\'application d\'itinéraire vers %s', 'saito-store-locator' ), $title );
-	$html  = '<details class="saito-sl__go"><summary class="saito-sl__btn" aria-label="' . esc_attr( $label ) . '">' . esc_html__( 'J\'Y VAIS', 'saito-store-locator' ) . '</summary><div class="saito-sl__go-menu" role="group" aria-label="' . esc_attr__( 'Itinéraire avec', 'saito-store-locator' ) . '">';
+	$label = sprintf( __( 'Get directions: choose the directions app to %s', 'saito-store-locator' ), $title );
+	$html  = '<details class="saito-sl__go"><summary class="saito-sl__btn" aria-label="' . esc_attr( $label ) . '">' . esc_html__( 'GET DIRECTIONS', 'saito-store-locator' ) . '</summary><div class="saito-sl__go-menu" role="group" aria-label="' . esc_attr__( 'Directions with', 'saito-store-locator' ) . '">';
 	foreach ( $links as $key => $link ) {
 		/* translators: 1: nom du magasin, 2: application d'itinéraire (Google Maps, Apple Plans, Waze). */
-		$link_label = sprintf( __( 'Itinéraire vers %1$s avec %2$s (nouvel onglet)', 'saito-store-locator' ), $title, $link[0] );
+		$link_label = sprintf( __( 'Directions to %1$s with %2$s (new tab)', 'saito-store-locator' ), $title, $link[0] );
 		$html      .= '<a class="saito-sl__go-link saito-sl__go-link--' . esc_attr( $key ) . '" href="' . esc_url( $link[1] ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $link_label ) . '">' . esc_html( $link[0] ) . '</a>';
 	}
 	return $html . '</div></details>';
@@ -263,22 +263,22 @@ function saito_sl_render_store_details( array $store, $id ) {
 	$html .= '<dl class="saito-sl__facts">';
 
 	$address = array_filter( array( $store['address1'], $store['address2'], trim( $store['postcode'] . ' ' . $city ), saito_sl_is_france( $store['country'] ) ? '' : $store['country'] ) );
-	$html   .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Adresse', 'saito-store-locator' ) . '</dt><dd><address>' . implode( '<br>', array_map( 'esc_html', $address ) ) . '</address></dd></div>';
+	$html   .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Address', 'saito-store-locator' ) . '</dt><dd><address>' . implode( '<br>', array_map( 'esc_html', $address ) ) . '</address></dd></div>';
 
 	if ( ! empty( $store['phone'] ) ) {
-		$html .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Téléphone', 'saito-store-locator' ) . '</dt><dd><a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $store['phone'] ) ) . '">' . esc_html( saito_sl_format_phone( $store['phone'] ) ) . '</a></dd></div>';
+		$html .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Phone', 'saito-store-locator' ) . '</dt><dd><a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $store['phone'] ) ) . '">' . esc_html( saito_sl_format_phone( $store['phone'] ) ) . '</a></dd></div>';
 	}
 
 	if ( ! empty( $store['hours'] ) ) {
-		$html .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Horaires', 'saito-store-locator' ) . '</dt><dd><table class="saito-sl__week"><tbody>';
+		$html .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Opening hours', 'saito-store-locator' ) . '</dt><dd><table class="saito-sl__week"><tbody>';
 		foreach ( saito_sl_day_names() as $i => $day ) {
 			$slots = isset( $store['hours'][ $i ] ) ? $store['hours'][ $i ] : array();
-			$text  = $slots ? implode( ', ', array_map( 'saito_sl_format_slot', $slots ) ) : __( 'Fermé', 'saito-store-locator' );
+			$text  = $slots ? implode( ', ', array_map( 'saito_sl_format_slot', $slots ) ) : __( 'Closed', 'saito-store-locator' );
 			$html .= '<tr data-day="' . (int) $i . '"><th scope="row">' . esc_html( $day ) . '</th><td>' . esc_html( $text ) . '</td></tr>';
 		}
 		$html .= '</tbody></table></dd></div>';
 	} elseif ( ! empty( $store['hours_text'] ) ) {
-		$html .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Horaires', 'saito-store-locator' ) . '</dt><dd>' . nl2br( esc_html( $store['hours_text'] ) ) . '</dd></div>';
+		$html .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Opening hours', 'saito-store-locator' ) . '</dt><dd>' . nl2br( esc_html( $store['hours_text'] ) ) . '</dd></div>';
 	}
 
 	$services = ! empty( $store['services'] ) ? (array) $store['services'] : array();
@@ -294,7 +294,7 @@ function saito_sl_render_store_details( array $store, $id ) {
 	}
 
 	if ( ! empty( $store['website'] ) ) {
-		$html .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Site web', 'saito-store-locator' ) . '</dt><dd><a href="' . esc_url( $store['website'] ) . '" target="_blank" rel="noopener">' . esc_html( preg_replace( '#^https?://(www\.)?#', '', untrailingslashit( $store['website'] ) ) ) . '</a></dd></div>';
+		$html .= '<div class="saito-sl__fact"><dt>' . esc_html__( 'Website', 'saito-store-locator' ) . '</dt><dd><a href="' . esc_url( $store['website'] ) . '" target="_blank" rel="noopener">' . esc_html( preg_replace( '#^https?://(www\.)?#', '', untrailingslashit( $store['website'] ) ) ) . '</a></dd></div>';
 	}
 
 	$html .= '</dl><div class="saito-sl__sheet-actions">' . saito_sl_render_directions( $store ) . '</div>';
@@ -308,10 +308,10 @@ function saito_sl_render_store_details( array $store, $id ) {
  * @return string
  */
 function saito_sl_format_slot( array $slot ) {
-	if ( saito_sl_is_english() ) {
-		return $slot[0] . ' – ' . $slot[1];
+	if ( saito_sl_is_french() ) {
+		return str_replace( ':', 'h', $slot[0] ) . ' – ' . str_replace( ':', 'h', $slot[1] );
 	}
-	return str_replace( ':', 'h', $slot[0] ) . ' – ' . str_replace( ':', 'h', $slot[1] );
+	return $slot[0] . ' – ' . $slot[1];
 }
 
 /**
@@ -467,7 +467,7 @@ function saito_sl_jsonld() {
 			'@context'        => 'https://schema.org',
 			'@type'           => 'ItemList',
 			/* translators: %s: marque vendue (nom du site par défaut). */
-			'name'            => sprintf( __( 'Points de vente %s', 'saito-store-locator' ), saito_sl_own_brand() ),
+			'name'            => sprintf( __( '%s stores', 'saito-store-locator' ), saito_sl_own_brand() ),
 			'about'           => saito_sl_own_brand_schema(),
 			'numberOfItems'   => count( $items ),
 			'itemListElement' => $items,

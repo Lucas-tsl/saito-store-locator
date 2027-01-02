@@ -113,12 +113,12 @@ function saito_sl_read_stores_file( $path ) {
  */
 function saito_sl_save_stores( array $stores, $source ) {
 	if ( empty( $stores ) ) {
-		return new WP_Error( 'saito_sl_empty', __( 'Aucun magasin valide : la liste actuelle a été conservée.', 'saito-store-locator' ) );
+		return new WP_Error( 'saito_sl_empty', __( 'No valid stores: the current list has been kept.', 'saito-store-locator' ) );
 	}
 
 	$json = wp_json_encode( array_values( $stores ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 	if ( false === $json ) {
-		return new WP_Error( 'saito_sl_json', __( 'Impossible d\'encoder les magasins en JSON.', 'saito-store-locator' ) );
+		return new WP_Error( 'saito_sl_json', __( 'Unable to encode the stores as JSON.', 'saito-store-locator' ) );
 	}
 
 	$path = saito_sl_stores_path();
@@ -130,13 +130,13 @@ function saito_sl_save_stores( array $stores, $source ) {
 			$backup = $base . '-' . $n . '.json'; // Deux enregistrements dans la même seconde.
 		}
 		if ( ! copy( $path, $backup ) ) {
-			return new WP_Error( 'saito_sl_backup', __( 'Impossible de sauvegarder la liste actuelle : import annulé.', 'saito-store-locator' ) );
+			return new WP_Error( 'saito_sl_backup', __( 'Unable to back up the current list: import canceled.', 'saito-store-locator' ) );
 		}
 		saito_sl_prune_backups();
 	}
 
 	if ( ! saito_sl_put_contents( $path, $json ) ) {
-		return new WP_Error( 'saito_sl_write', __( 'Impossible d\'écrire le fichier des magasins (droits d\'écriture sur wp-content/uploads ?).', 'saito-store-locator' ) );
+		return new WP_Error( 'saito_sl_write', __( 'Unable to write the stores file (write permissions on wp-content/uploads?).', 'saito-store-locator' ) );
 	}
 
 	update_option(
@@ -201,12 +201,12 @@ function saito_sl_prune_backups() {
  */
 function saito_sl_restore_backup( $file ) {
 	if ( ! preg_match( '/^stores-\d{8}-\d{6}(?:-\d+)?\.json$/', (string) $file ) ) {
-		return new WP_Error( 'saito_sl_backup_name', __( 'Sauvegarde invalide.', 'saito-store-locator' ) );
+		return new WP_Error( 'saito_sl_backup_name', __( 'Invalid backup.', 'saito-store-locator' ) );
 	}
 	$storage = saito_sl_storage();
 	$stores  = saito_sl_read_stores_file( $storage['dir'] . 'backups/' . $file );
 	if ( empty( $stores ) ) {
-		return new WP_Error( 'saito_sl_backup_missing', __( 'Cette sauvegarde est introuvable ou vide.', 'saito-store-locator' ) );
+		return new WP_Error( 'saito_sl_backup_missing', __( 'This backup cannot be found or is empty.', 'saito-store-locator' ) );
 	}
 	return saito_sl_save_stores( $stores, 'restore' );
 }

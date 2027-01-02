@@ -30,12 +30,12 @@ foreach ( array( 'upload', 'sync_now', 'apply', 'cancel', 'restore', 'export' ) 
 function saito_sl_admin_menu() {
 	// Une seule entrée sous le menu « Saito » commun, avec deux onglets
 	// (Général, Paramètres) : voir saito_sl_render_admin_page().
-	add_submenu_page( saito_hub_menu_slug(), __( 'Points de vente', 'saito-store-locator' ), __( 'Points de vente', 'saito-store-locator' ), SAITO_SL_CAP, SAITO_SL_PAGE, 'saito_sl_render_admin_page' );
+	add_submenu_page( saito_hub_menu_slug(), __( 'Stores', 'saito-store-locator' ), __( 'Stores', 'saito-store-locator' ), SAITO_SL_CAP, SAITO_SL_PAGE, 'saito_sl_render_admin_page' );
 
 	// Ancienne page de paramètres, gardée hors menu (parent « options.php »)
 	// uniquement pour rediriger : WordPress refuse l'accès à une page non
 	// déclarée avant même 'admin_init'.
-	$legacy = add_submenu_page( 'options.php', __( 'Points de vente', 'saito-store-locator' ), __( 'Points de vente', 'saito-store-locator' ), SAITO_SL_CAP, SAITO_SL_SETTINGS_PAGE, '__return_null' );
+	$legacy = add_submenu_page( 'options.php', __( 'Stores', 'saito-store-locator' ), __( 'Stores', 'saito-store-locator' ), SAITO_SL_CAP, SAITO_SL_SETTINGS_PAGE, '__return_null' );
 	if ( $legacy ) {
 		add_action( 'load-' . $legacy, 'saito_sl_redirect_legacy_settings_page' );
 	}
@@ -83,13 +83,13 @@ function saito_sl_render_admin_page() {
 	}
 	$tab  = saito_sl_current_tab();
 	$tabs = array(
-		''         => __( 'Général', 'saito-store-locator' ),
-		'settings' => __( 'Paramètres', 'saito-store-locator' ),
+		''         => __( 'General', 'saito-store-locator' ),
+		'settings' => __( 'Settings', 'saito-store-locator' ),
 	);
 	?>
 	<div class="wrap saito-sl-admin">
-		<h1><?php esc_html_e( 'Points de vente', 'saito-store-locator' ); ?></h1>
-		<nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'Onglets des points de vente', 'saito-store-locator' ); ?>">
+		<h1><?php esc_html_e( 'Stores', 'saito-store-locator' ); ?></h1>
+		<nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'Store tabs', 'saito-store-locator' ); ?>">
 			<?php foreach ( $tabs as $slug => $label ) : ?>
 				<a href="<?php echo esc_url( saito_sl_admin_url( $slug ) ); ?>" class="nav-tab<?php echo $slug === $tab ? ' nav-tab-active' : ''; ?>"<?php echo $slug === $tab ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
 			<?php endforeach; ?>
@@ -112,7 +112,7 @@ function saito_sl_render_admin_page() {
  * @return array
  */
 function saito_sl_action_links( $links ) {
-	array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . SAITO_SL_PAGE ) ) . '">' . esc_html__( 'Magasins', 'saito-store-locator' ) . '</a>' );
+	array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . SAITO_SL_PAGE ) ) . '">' . esc_html__( 'Stores', 'saito-store-locator' ) . '</a>' );
 	return $links;
 }
 
@@ -177,13 +177,13 @@ function saito_sl_admin_notices() {
 	if ( '' === $settings['apikey'] && SAITO_SL_PAGE === ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' ) && 'settings' === saito_sl_current_tab() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- lecture de la page affichée.
 		printf(
 			'<div class="notice notice-info"><p>%s</p></div>',
-			esc_html__( 'La carte utilise les tuiles d\'OpenStreetMap, prévues pour un usage modéré. Pour un site très fréquenté, renseignez une clé MapTiler (offre gratuite disponible).', 'saito-store-locator' )
+			esc_html__( 'The map uses OpenStreetMap tiles, intended for moderate use. For a high-traffic site, enter a MapTiler key (free plan available).', 'saito-store-locator' )
 		);
 	}
 
 	$status = get_option( 'saito_sl_sync_status' );
 	if ( is_array( $status ) && empty( $status['ok'] ) && ! empty( $settings['sync_auto'] ) ) {
-		printf( '<div class="notice notice-error"><p><strong>%s</strong> %s</p></div>', esc_html__( 'Échec de la dernière synchronisation automatique :', 'saito-store-locator' ), esc_html( $status['message'] ) );
+		printf( '<div class="notice notice-error"><p><strong>%s</strong> %s</p></div>', esc_html__( 'The last automatic sync failed:', 'saito-store-locator' ), esc_html( $status['message'] ) );
 	}
 }
 
@@ -198,7 +198,7 @@ function saito_sl_admin_notices() {
  */
 function saito_sl_guard( $action ) {
 	if ( ! current_user_can( SAITO_SL_CAP ) ) {
-		wp_die( esc_html__( 'Vous n\'avez pas les droits suffisants pour effectuer cette action.', 'saito-store-locator' ), '', array( 'response' => 403 ) );
+		wp_die( esc_html__( 'You do not have sufficient permissions to perform this action.', 'saito-store-locator' ), '', array( 'response' => 403 ) );
 	}
 	check_admin_referer( 'saito_sl_' . $action );
 }
@@ -245,20 +245,20 @@ function saito_sl_handle_upload() {
 	$file = isset( $_FILES['csv_file'] ) ? $_FILES['csv_file'] : null;
 
 	if ( ! $file || ! isset( $file['error'] ) || UPLOAD_ERR_NO_FILE === $file['error'] ) {
-		saito_sl_flash( 'error', __( 'Choisissez un fichier CSV avant de cliquer sur « Analyser le fichier ».', 'saito-store-locator' ) );
+		saito_sl_flash( 'error', __( 'Choose a CSV file before clicking "Analyze file".', 'saito-store-locator' ) );
 		saito_sl_redirect();
 	}
 	if ( UPLOAD_ERR_OK !== $file['error'] || ! is_uploaded_file( $file['tmp_name'] ) ) {
-		saito_sl_flash( 'error', __( 'Le fichier n\'a pas pu être envoyé (code ', 'saito-store-locator' ) . (int) $file['error'] . ').' );
+		saito_sl_flash( 'error', __( 'The file could not be uploaded (code ', 'saito-store-locator' ) . (int) $file['error'] . ').' );
 		saito_sl_redirect();
 	}
 	$name = sanitize_file_name( wp_unslash( $file['name'] ) );
 	if ( ! in_array( strtolower( pathinfo( $name, PATHINFO_EXTENSION ) ), array( 'csv', 'txt' ), true ) ) {
-		saito_sl_flash( 'error', __( 'Le fichier n\'est pas au format CSV.', 'saito-store-locator' ) );
+		saito_sl_flash( 'error', __( 'The file is not in CSV format.', 'saito-store-locator' ) );
 		saito_sl_redirect();
 	}
 	if ( $file['size'] > SAITO_SL_MAX_CSV_BYTES ) {
-		saito_sl_flash( 'error', __( 'Le fichier dépasse 5 Mo.', 'saito-store-locator' ) );
+		saito_sl_flash( 'error', __( 'The file is larger than 5 MB.', 'saito-store-locator' ) );
 		saito_sl_redirect();
 	}
 
@@ -293,11 +293,11 @@ function saito_sl_handle_apply() {
 
 	$pending = saito_sl_get_pending();
 	if ( ! $pending ) {
-		saito_sl_flash( 'error', __( 'L\'analyse a expiré : relancez l\'import.', 'saito-store-locator' ) );
+		saito_sl_flash( 'error', __( 'The analysis has expired: start the import again.', 'saito-store-locator' ) );
 		saito_sl_redirect();
 	}
 	if ( ! empty( $pending['fatal'] ) || empty( $pending['stores'] ) ) {
-		saito_sl_flash( 'error', __( 'Cet import contient une erreur bloquante et ne peut pas être appliqué.', 'saito-store-locator' ) );
+		saito_sl_flash( 'error', __( 'This import contains a blocking error and cannot be applied.', 'saito-store-locator' ) );
 		saito_sl_redirect();
 	}
 
@@ -308,7 +308,7 @@ function saito_sl_handle_apply() {
 		saito_sl_flash( 'error', $saved->get_error_message() );
 	} else {
 		/* translators: %d: nombre de magasins. */
-		$message = sprintf( __( '%d magasins sont maintenant en ligne. L\'ancienne liste a été sauvegardée.', 'saito-store-locator' ), count( $pending['stores'] ) );
+		$message = sprintf( __( '%d stores are now live. The previous list has been backed up.', 'saito-store-locator' ), count( $pending['stores'] ) );
 		saito_sl_flash( 'success', $message );
 		if ( 'sync' === $pending['source'] ) {
 			saito_sl_set_sync_status( true, $message );
@@ -323,7 +323,7 @@ function saito_sl_handle_apply() {
 function saito_sl_handle_cancel() {
 	saito_sl_guard( 'cancel' );
 	delete_transient( 'saito_sl_pending_' . get_current_user_id() );
-	saito_sl_flash( 'info', __( 'Import annulé : la liste en ligne n\'a pas été modifiée.', 'saito-store-locator' ) );
+	saito_sl_flash( 'info', __( 'Import canceled: the live list has not been changed.', 'saito-store-locator' ) );
 	saito_sl_redirect();
 }
 
@@ -337,7 +337,7 @@ function saito_sl_handle_restore() {
 	if ( is_wp_error( $result ) ) {
 		saito_sl_flash( 'error', $result->get_error_message() );
 	} else {
-		saito_sl_flash( 'success', __( 'La sauvegarde a été restaurée. La liste remplacée a elle-même été sauvegardée.', 'saito-store-locator' ) );
+		saito_sl_flash( 'success', __( 'The backup has been restored. The list it replaced has also been backed up.', 'saito-store-locator' ) );
 	}
 	saito_sl_redirect();
 }
@@ -397,7 +397,7 @@ function saito_sl_action_button( $action, $label, $class = 'button', array $fiel
  */
 function saito_sl_format_date( $timestamp ) {
 	/* translators: 1: date, 2: heure. */
-	return sprintf( __( '%1$s à %2$s', 'saito-store-locator' ), wp_date( get_option( 'date_format' ), (int) $timestamp ), wp_date( get_option( 'time_format' ), (int) $timestamp ) );
+	return sprintf( __( '%1$s at %2$s', 'saito-store-locator' ), wp_date( get_option( 'date_format' ), (int) $timestamp ), wp_date( get_option( 'time_format' ), (int) $timestamp ) );
 }
 
 /**
@@ -425,9 +425,9 @@ function saito_sl_render_stores_page() {
 	$meta     = get_option( 'saito_sl_meta', array() );
 	$count    = count( saito_sl_get_stores() );
 	$sources  = array(
-		'upload'  => __( 'import CSV', 'saito-store-locator' ),
-		'sync'    => __( 'synchronisation Google Sheets', 'saito-store-locator' ),
-		'restore' => __( 'restauration d\'une sauvegarde', 'saito-store-locator' ),
+		'upload'  => __( 'CSV import', 'saito-store-locator' ),
+		'sync'    => __( 'Google Sheets sync', 'saito-store-locator' ),
+		'restore' => __( 'backup restore', 'saito-store-locator' ),
 	);
 	?>
 	<div class="saito-sl-tab">
@@ -436,7 +436,7 @@ function saito_sl_render_stores_page() {
 			<p class="saito-sl-summary__count">
 				<?php
 				/* translators: %s: nombre de magasins en ligne. */
-				echo wp_kses( sprintf( _n( '<strong>%s</strong> magasin en ligne', '<strong>%s</strong> magasins en ligne', $count, 'saito-store-locator' ), esc_html( number_format_i18n( $count ) ) ), saito_sl_help_tags() );
+				echo wp_kses( sprintf( _n( '<strong>%s</strong> store live', '<strong>%s</strong> stores live', $count, 'saito-store-locator' ), esc_html( number_format_i18n( $count ) ) ), saito_sl_help_tags() );
 				?>
 			</p>
 			<?php if ( ! empty( $meta['updated_at'] ) ) : ?>
@@ -445,16 +445,16 @@ function saito_sl_render_stores_page() {
 					$source = isset( $meta['source'], $sources[ $meta['source'] ] ) ? $sources[ $meta['source'] ] : '';
 					if ( $source ) {
 						/* translators: 1: date de mise à jour, 2: origine (import CSV, synchronisation…). */
-						echo esc_html( sprintf( __( 'Dernière mise à jour le %1$s (%2$s).', 'saito-store-locator' ), saito_sl_format_date( $meta['updated_at'] ), $source ) );
+						echo esc_html( sprintf( __( 'Last updated on %1$s (%2$s).', 'saito-store-locator' ), saito_sl_format_date( $meta['updated_at'] ), $source ) );
 					} else {
 						/* translators: %s: date de mise à jour. */
-						echo esc_html( sprintf( __( 'Dernière mise à jour le %s.', 'saito-store-locator' ), saito_sl_format_date( $meta['updated_at'] ) ) );
+						echo esc_html( sprintf( __( 'Last updated on %s.', 'saito-store-locator' ), saito_sl_format_date( $meta['updated_at'] ) ) );
 					}
 					?>
 				</p>
 			<?php endif; ?>
 			<?php if ( $count ) : ?>
-				<?php saito_sl_action_button( 'export', __( 'Télécharger la liste en CSV', 'saito-store-locator' ), 'button button-small' ); ?>
+				<?php saito_sl_action_button( 'export', __( 'Download the list as CSV', 'saito-store-locator' ), 'button button-small' ); ?>
 			<?php endif; ?>
 		</div>
 
@@ -463,9 +463,9 @@ function saito_sl_render_stores_page() {
 		<?php else : ?>
 
 			<div class="saito-sl-card">
-				<h2><?php esc_html_e( 'Synchroniser avec Google Sheets', 'saito-store-locator' ); ?></h2>
+				<h2><?php esc_html_e( 'Sync with Google Sheets', 'saito-store-locator' ); ?></h2>
 				<?php if ( $settings['sheet_url'] ) : ?>
-					<p><?php esc_html_e( 'Récupère directement la feuille des magasins, sans téléchargement manuel. Un rapport s\'affiche avant toute mise en ligne.', 'saito-store-locator' ); ?></p>
+					<p><?php esc_html_e( 'Fetches the store sheet directly, with no manual download. A report is displayed before anything goes live.', 'saito-store-locator' ); ?></p>
 					<?php
 					$status = get_option( 'saito_sl_sync_status' );
 					if ( is_array( $status ) ) {
@@ -473,7 +473,7 @@ function saito_sl_render_stores_page() {
 							'<p class="saito-sl-sync-status %1$s">%2$s</p>',
 							esc_attr( $status['ok'] ? 'is-ok' : 'is-error' ),
 							/* translators: 1: date, 2: résultat de la synchronisation. */
-							esc_html( sprintf( __( 'Dernière synchronisation le %1$s : %2$s', 'saito-store-locator' ), saito_sl_format_date( $status['time'] ), $status['message'] ) )
+							esc_html( sprintf( __( 'Last sync on %1$s: %2$s', 'saito-store-locator' ), saito_sl_format_date( $status['time'] ), $status['message'] ) )
 						);
 					}
 					if ( $settings['sync_auto'] ) {
@@ -481,11 +481,11 @@ function saito_sl_render_stores_page() {
 						echo '<p>' . esc_html(
 							$next
 								/* translators: %s: date de la prochaine synchronisation. */
-								? sprintf( __( 'Synchronisation automatique quotidienne activée — prochaine le %s.', 'saito-store-locator' ), saito_sl_format_date( $next ) )
-								: __( 'Synchronisation automatique quotidienne activée.', 'saito-store-locator' )
+								? sprintf( __( 'Daily automatic sync enabled. Next one on %s.', 'saito-store-locator' ), saito_sl_format_date( $next ) )
+								: __( 'Daily automatic sync enabled.', 'saito-store-locator' )
 						) . '</p>';
 					}
-					saito_sl_action_button( 'sync_now', __( 'Synchroniser maintenant', 'saito-store-locator' ), 'button button-primary' );
+					saito_sl_action_button( 'sync_now', __( 'Sync now', 'saito-store-locator' ), 'button button-primary' );
 					?>
 				<?php else : ?>
 					<p>
@@ -493,7 +493,7 @@ function saito_sl_render_stores_page() {
 						echo wp_kses(
 							sprintf(
 								/* translators: %s: adresse de la page des paramètres. */
-								__( 'Renseignez l\'adresse de la feuille dans les <a href="%s">paramètres</a> pour mettre à jour les magasins en un clic, voire automatiquement chaque jour.', 'saito-store-locator' ),
+								__( 'Enter the sheet address in the <a href="%s">settings</a> to update stores in one click, or even automatically every day.', 'saito-store-locator' ),
 								esc_url( saito_sl_admin_url( 'settings' ) )
 							),
 							saito_sl_help_tags()
@@ -504,39 +504,39 @@ function saito_sl_render_stores_page() {
 			</div>
 
 			<div class="saito-sl-card">
-				<h2><?php esc_html_e( 'Importer un fichier CSV', 'saito-store-locator' ); ?></h2>
+				<h2><?php esc_html_e( 'Import a CSV file', 'saito-store-locator' ); ?></h2>
 				<ol>
-					<li><?php echo wp_kses( __( 'Ouvrez le tableur des magasins et faites vos ajouts/modifications. <strong>Ne modifiez jamais la 1ère ligne</strong> (noms des colonnes).', 'saito-store-locator' ), saito_sl_help_tags() ); ?></li>
-					<li><?php esc_html_e( 'Exportez-le au format CSV (Google Sheets : Fichier > Télécharger > Valeurs séparées par des virgules).', 'saito-store-locator' ); ?></li>
-					<li><?php esc_html_e( 'Choisissez ce fichier ci-dessous puis cliquez sur « Analyser le fichier ».', 'saito-store-locator' ); ?></li>
-					<li><?php esc_html_e( 'Vérifiez le rapport, puis validez la mise en ligne.', 'saito-store-locator' ); ?></li>
+					<li><?php echo wp_kses( __( 'Open the store spreadsheet and make your additions/changes. <strong>Never change the first row</strong> (column names).', 'saito-store-locator' ), saito_sl_help_tags() ); ?></li>
+					<li><?php esc_html_e( 'Export it as CSV (Google Sheets: File > Download > Comma-separated values).', 'saito-store-locator' ); ?></li>
+					<li><?php esc_html_e( 'Choose this file below, then click "Analyze file".', 'saito-store-locator' ); ?></li>
+					<li><?php esc_html_e( 'Check the report, then confirm to go live.', 'saito-store-locator' ); ?></li>
 				</ol>
-				<p class="description"><?php esc_html_e( 'Colonnes reconnues : id_store, active, name, address1, address2, postcode, city, country, phone, website, latitude, longitude, icone (valeurs « signature » ou « rouge »), enseigne, services (séparés par des virgules), horaires (ex. « Lundi-Samedi 10h-19h ; Dimanche fermé »). Si la latitude/longitude d\'un magasin français est vide, elle est calculée à partir de l\'adresse.', 'saito-store-locator' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Recognized columns: id_store, active, name, address1, address2, postcode, city, country, phone, website, latitude, longitude, icone (values "signature" or "rouge"), enseigne, services (separated by commas), horaires (e.g. "Lundi-Samedi 10h-19h ; Dimanche fermé"). If the latitude/longitude of a store in France is empty, it is calculated from the address.', 'saito-store-locator' ); ?></p>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
 					<input type="hidden" name="action" value="saito_sl_upload">
 					<?php wp_nonce_field( 'saito_sl_upload' ); ?>
 					<input type="file" name="csv_file" accept=".csv,text/csv" required>
-					<button type="submit" class="button button-primary"><?php esc_html_e( 'Analyser le fichier', 'saito-store-locator' ); ?></button>
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Analyze file', 'saito-store-locator' ); ?></button>
 				</form>
 			</div>
 
 			<?php saito_sl_render_backups(); ?>
 
 			<div class="saito-sl-card">
-				<h2><?php esc_html_e( 'Intégration', 'saito-store-locator' ); ?></h2>
+				<h2><?php esc_html_e( 'Integration', 'saito-store-locator' ); ?></h2>
 				<p>
 					<?php
 					echo wp_kses(
 						sprintf(
 							/* translators: %d: nombre de magasins affichés par défaut. */
-							__( 'Ajoutez le shortcode <code>[saito_store_locator]</code> dans une page. Options : <code>[saito_store_locator results="6"]</code> pour afficher 6 magasins au lieu de %d.', 'saito-store-locator' ),
+							__( 'Add the <code>[saito_store_locator]</code> shortcode to a page. Options: <code>[saito_store_locator results="6"]</code> to display 6 stores instead of %d.', 'saito-store-locator' ),
 							(int) $settings['results_count']
 						),
 						saito_sl_help_tags()
 					);
 					?>
 				</p>
-				<p><?php echo wp_kses( __( 'Le shortcode <code>[saito_store_locator_list]</code> affiche la liste complète des magasins en HTML, par pays et par ville (utile pour le référencement).', 'saito-store-locator' ), saito_sl_help_tags() ); ?></p>
+				<p><?php echo wp_kses( __( 'The <code>[saito_store_locator_list]</code> shortcode displays the full list of stores in HTML, by country and city (useful for SEO).', 'saito-store-locator' ), saito_sl_help_tags() ); ?></p>
 			</div>
 		<?php endif; ?>
 	</div>
@@ -561,33 +561,33 @@ function saito_sl_render_preview( array $pending, $current ) {
 	?>
 	<div class="saito-sl-card saito-sl-preview">
 		<?php /* translators: %s: nom du fichier ou « Google Sheets ». */ ?>
-		<h2><?php echo esc_html( sprintf( __( 'Rapport d\'import — %s', 'saito-store-locator' ), $pending['label'] ) ); ?></h2>
+		<h2><?php echo esc_html( sprintf( __( 'Import report: %s', 'saito-store-locator' ), $pending['label'] ) ); ?></h2>
 
 		<?php if ( ! empty( $pending['fatal'] ) ) : ?>
-			<div class="notice notice-error inline"><p><strong><?php echo esc_html( $pending['fatal'] ); ?></strong> <?php esc_html_e( 'La liste en ligne n\'a pas été modifiée.', 'saito-store-locator' ); ?></p></div>
+			<div class="notice notice-error inline"><p><strong><?php echo esc_html( $pending['fatal'] ); ?></strong> <?php esc_html_e( 'The live list has not been changed.', 'saito-store-locator' ); ?></p></div>
 		<?php endif; ?>
 
 		<ul class="saito-sl-stats">
 			<?php /* translators: %d: nombre de magasins. */ ?>
-			<li><?php echo wp_kses( sprintf( __( '<strong>%d</strong> magasins prêts à être mis en ligne', 'saito-store-locator' ), (int) $new ), saito_sl_help_tags() ); ?></li>
+			<li><?php echo wp_kses( sprintf( __( '<strong>%d</strong> stores ready to go live', 'saito-store-locator' ), (int) $new ), saito_sl_help_tags() ); ?></li>
 			<?php /* translators: %d: nombre de magasins inactifs. */ ?>
-			<li><?php echo wp_kses( sprintf( __( '<strong>%d</strong> inactifs (colonne active ≠ 1), non affichés', 'saito-store-locator' ), (int) $stats['inactive'] ), saito_sl_help_tags() ); ?></li>
+			<li><?php echo wp_kses( sprintf( __( '<strong>%d</strong> inactive (active column ≠ 1), not displayed', 'saito-store-locator' ), (int) $stats['inactive'] ), saito_sl_help_tags() ); ?></li>
 			<?php /* translators: %d: nombre de lignes ignorées. */ ?>
-			<li class="<?php echo $stats['skipped'] ? 'is-error' : ''; ?>"><?php echo wp_kses( sprintf( __( '<strong>%d</strong> lignes ignorées', 'saito-store-locator' ), (int) $stats['skipped'] ), saito_sl_help_tags() ); ?></li>
+			<li class="<?php echo $stats['skipped'] ? 'is-error' : ''; ?>"><?php echo wp_kses( sprintf( __( '<strong>%d</strong> rows skipped', 'saito-store-locator' ), (int) $stats['skipped'] ), saito_sl_help_tags() ); ?></li>
 			<?php /* translators: %d: nombre de positions calculées. */ ?>
-			<li><?php echo wp_kses( sprintf( __( '<strong>%d</strong> positions calculées depuis l\'adresse', 'saito-store-locator' ), (int) $stats['geocoded'] ), saito_sl_help_tags() ); ?></li>
+			<li><?php echo wp_kses( sprintf( __( '<strong>%d</strong> positions calculated from the address', 'saito-store-locator' ), (int) $stats['geocoded'] ), saito_sl_help_tags() ); ?></li>
 		</ul>
 
 		<?php if ( $current && $new && $new < $current * SAITO_SL_SYNC_MIN_RATIO ) : ?>
 			<?php /* translators: 1: nombre de magasins dans le fichier, 2: nombre de magasins en ligne. */ ?>
-			<div class="notice notice-warning inline"><p><?php echo esc_html( sprintf( __( 'Attention : ce fichier contient %1$d magasins contre %2$d actuellement en ligne. Vérifiez qu\'il est complet avant de valider.', 'saito-store-locator' ), $new, $current ) ); ?></p></div>
+			<div class="notice notice-warning inline"><p><?php echo esc_html( sprintf( __( 'Warning: this file contains %1$d stores compared with %2$d currently live. Check that it is complete before confirming.', 'saito-store-locator' ), $new, $current ) ); ?></p></div>
 		<?php endif; ?>
 
 		<?php if ( $pending['issues'] ) : ?>
 			<?php /* translators: %d: nombre de remarques. */ ?>
-			<h3><?php echo esc_html( sprintf( __( 'Détail (%d)', 'saito-store-locator' ), count( $pending['issues'] ) ) ); ?></h3>
+			<h3><?php echo esc_html( sprintf( __( 'Details (%d)', 'saito-store-locator' ), count( $pending['issues'] ) ) ); ?></h3>
 			<table class="widefat striped saito-sl-issues">
-				<thead><tr><th><?php esc_html_e( 'Ligne', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Magasin', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Problème', 'saito-store-locator' ); ?></th></tr></thead>
+				<thead><tr><th><?php esc_html_e( 'Row', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Store', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Issue', 'saito-store-locator' ); ?></th></tr></thead>
 				<tbody>
 				<?php foreach ( array_slice( $pending['issues'], 0, 300 ) as $issue ) : ?>
 					<tr class="is-<?php echo esc_attr( $issue['level'] ); ?>">
@@ -602,9 +602,9 @@ function saito_sl_render_preview( array $pending, $current ) {
 
 		<?php if ( $new ) : ?>
 			<?php /* translators: 1: nombre de magasins affichés, 2: nombre total. */ ?>
-			<h3><?php echo esc_html( sprintf( __( 'Aperçu (%1$d sur %2$d)', 'saito-store-locator' ), min( 10, $new ), $new ) ); ?></h3>
+			<h3><?php echo esc_html( sprintf( __( 'Preview (%1$d of %2$d)', 'saito-store-locator' ), min( 10, $new ), $new ) ); ?></h3>
 			<table class="widefat striped">
-				<thead><tr><th><?php esc_html_e( 'Nom', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Adresse', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Pays', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Position', 'saito-store-locator' ); ?></th></tr></thead>
+				<thead><tr><th><?php esc_html_e( 'Name', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Address', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Country', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Position', 'saito-store-locator' ); ?></th></tr></thead>
 				<tbody>
 				<?php foreach ( array_slice( $pending['stores'], 0, 10 ) as $s ) : ?>
 					<tr>
@@ -622,10 +622,10 @@ function saito_sl_render_preview( array $pending, $current ) {
 			<?php
 			if ( empty( $pending['fatal'] ) && $new ) {
 				/* translators: %d: nombre de magasins. */
-				$label = $errors ? sprintf( __( 'Mettre en ligne les %d magasins valides', 'saito-store-locator' ), $new ) : sprintf( __( 'Mettre en ligne les %d magasins', 'saito-store-locator' ), $new );
+				$label = $errors ? sprintf( __( 'Publish the %d valid stores', 'saito-store-locator' ), $new ) : sprintf( __( 'Publish the %d stores', 'saito-store-locator' ), $new );
 				saito_sl_action_button( 'apply', $label, 'button button-primary' );
 			}
-			saito_sl_action_button( 'cancel', __( 'Annuler', 'saito-store-locator' ), 'button' );
+			saito_sl_action_button( 'cancel', __( 'Cancel', 'saito-store-locator' ), 'button' );
 			?>
 		</p>
 	</div>
@@ -639,19 +639,19 @@ function saito_sl_render_backups() {
 	$backups = saito_sl_list_backups();
 	?>
 	<div class="saito-sl-card">
-		<h2><?php esc_html_e( 'Sauvegardes', 'saito-store-locator' ); ?></h2>
+		<h2><?php esc_html_e( 'Backups', 'saito-store-locator' ); ?></h2>
 		<?php if ( ! $backups ) : ?>
 			<?php /* translators: %d: nombre de versions conservées. */ ?>
-			<p><?php echo esc_html( sprintf( __( 'Aucune sauvegarde pour l\'instant. La liste en ligne est sauvegardée automatiquement avant chaque import (%d dernières versions conservées).', 'saito-store-locator' ), (int) SAITO_SL_MAX_BACKUPS ) ); ?></p>
+			<p><?php echo esc_html( sprintf( __( 'No backups yet. The live list is backed up automatically before each import (last %d versions kept).', 'saito-store-locator' ), (int) SAITO_SL_MAX_BACKUPS ) ); ?></p>
 		<?php else : ?>
 			<table class="widefat striped">
-				<thead><tr><th><?php esc_html_e( 'Remplacée le', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Magasins', 'saito-store-locator' ); ?></th><th></th></tr></thead>
+				<thead><tr><th><?php esc_html_e( 'Replaced on', 'saito-store-locator' ); ?></th><th><?php esc_html_e( 'Stores', 'saito-store-locator' ); ?></th><th></th></tr></thead>
 				<tbody>
 				<?php foreach ( $backups as $backup ) : ?>
 					<tr>
 						<td><?php echo esc_html( saito_sl_format_date( $backup['time'] ) ); ?></td>
 						<td><?php echo (int) $backup['count']; ?></td>
-						<td><?php saito_sl_action_button( 'restore', __( 'Restaurer cette version', 'saito-store-locator' ), 'button button-small', array( 'backup' => $backup['file'] ), __( 'Remplacer la liste en ligne par cette sauvegarde ?', 'saito-store-locator' ) ); ?></td>
+						<td><?php saito_sl_action_button( 'restore', __( 'Restore this version', 'saito-store-locator' ), 'button button-small', array( 'backup' => $backup['file'] ), __( 'Replace the live list with this backup?', 'saito-store-locator' ) ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
@@ -676,49 +676,49 @@ function saito_sl_render_settings_page() {
 		<form method="post" action="options.php">
 			<?php settings_fields( 'saito_sl' ); ?>
 
-			<h2 class="title"><?php esc_html_e( 'Carte', 'saito-store-locator' ); ?></h2>
+			<h2 class="title"><?php esc_html_e( 'Map', 'saito-store-locator' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="saito-sl-apikey"><?php esc_html_e( 'Clé API MapTiler (facultative)', 'saito-store-locator' ); ?></label></th>
+					<th scope="row"><label for="saito-sl-apikey"><?php esc_html_e( 'MapTiler API key (optional)', 'saito-store-locator' ); ?></label></th>
 					<td>
 						<input type="text" id="saito-sl-apikey" class="regular-text code" name="<?php echo esc_attr( $name ); ?>[apikey]" value="<?php echo esc_attr( $s['apikey'] ); ?>" autocomplete="off">
-						<p class="description"><?php esc_html_e( 'Sans clé, la carte utilise les tuiles d\'OpenStreetMap. Avec une clé (compte gratuit sur maptiler.com), elle utilise celles de MapTiler, adaptées aux sites très fréquentés. La clé est visible publiquement dans les pages du site (c\'est normal pour une carte) : limitez-la à votre domaine dans votre compte MapTiler (Account > API keys > Allowed HTTP origins).', 'saito-store-locator' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Without a key, the map uses OpenStreetMap tiles. With a key (free account on maptiler.com), it uses MapTiler tiles, suited to high-traffic sites. The key is publicly visible in the site\'s pages (this is normal for a map): restrict it to your domain in your MapTiler account (Account > API keys > Allowed HTTP origins).', 'saito-store-locator' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="saito-sl-theme"><?php esc_html_e( 'Thème', 'saito-store-locator' ); ?></label></th>
+					<th scope="row"><label for="saito-sl-theme"><?php esc_html_e( 'Theme', 'saito-store-locator' ); ?></label></th>
 					<td>
 						<select id="saito-sl-theme" name="<?php echo esc_attr( $name ); ?>[theme]">
-							<option value="light" <?php selected( $s['theme'], 'light' ); ?>><?php esc_html_e( 'Clair : fond blanc, texte noir (recommandé)', 'saito-store-locator' ); ?></option>
-							<option value="dark" <?php selected( $s['theme'], 'dark' ); ?>><?php esc_html_e( 'Sombre : fond noir, texte blanc', 'saito-store-locator' ); ?></option>
+							<option value="light" <?php selected( $s['theme'], 'light' ); ?>><?php esc_html_e( 'Light: white background, black text (recommended)', 'saito-store-locator' ); ?></option>
+							<option value="dark" <?php selected( $s['theme'], 'dark' ); ?>><?php esc_html_e( 'Dark: black background, white text', 'saito-store-locator' ); ?></option>
 						</select>
-						<p class="description"><?php echo wp_kses( __( 'Le store locator n\'utilise que du noir, du blanc et des gris : boutons et marqueurs suivent le thème. Le thème clair reprend la police de votre site et se fond dans la page. Modifiable page par page : <code>[saito_store_locator theme="dark"]</code>.', 'saito-store-locator' ), saito_sl_help_tags() ); ?></p>
+						<p class="description"><?php echo wp_kses( __( 'The store locator only uses black, white and grays: buttons and markers follow the theme. The light theme uses your site\'s font and blends into the page. Can be changed page by page: <code>[saito_store_locator theme="dark"]</code>.', 'saito-store-locator' ), saito_sl_help_tags() ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="saito-sl-results"><?php esc_html_e( 'Magasins affichés après une recherche', 'saito-store-locator' ); ?></label></th>
+					<th scope="row"><label for="saito-sl-results"><?php esc_html_e( 'Stores displayed after a search', 'saito-store-locator' ); ?></label></th>
 					<td><input type="number" id="saito-sl-results" min="1" max="20" class="small-text" name="<?php echo esc_attr( $name ); ?>[results_count]" value="<?php echo (int) $s['results_count']; ?>"></td>
 				</tr>
 			</table>
 
-			<h2 class="title"><?php esc_html_e( 'Filtres', 'saito-store-locator' ); ?></h2>
+			<h2 class="title"><?php esc_html_e( 'Filters', 'saito-store-locator' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Filtres par enseigne et service', 'saito-store-locator' ); ?></th>
-					<td><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[filters]" value="1" <?php checked( $s['filters'] ); ?>> <?php esc_html_e( 'Afficher les filtres au-dessus de la carte', 'saito-store-locator' ); ?></label></td>
+					<th scope="row"><?php esc_html_e( 'Filters by chain and service', 'saito-store-locator' ); ?></th>
+					<td><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[filters]" value="1" <?php checked( $s['filters'] ); ?>> <?php esc_html_e( 'Display the filters above the map', 'saito-store-locator' ); ?></label></td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="saito-sl-brands"><?php esc_html_e( 'Enseignes', 'saito-store-locator' ); ?></label></th>
+					<th scope="row"><label for="saito-sl-brands"><?php esc_html_e( 'Chains', 'saito-store-locator' ); ?></label></th>
 					<td>
 						<textarea id="saito-sl-brands" class="large-text" rows="5" name="<?php echo esc_attr( $name ); ?>[brands]"><?php echo esc_textarea( $s['brands'] ); ?></textarea>
-						<p class="description"><?php echo wp_kses( __( 'Une enseigne par ligne. Un magasin dont le nom commence par une enseigne lui est rattaché (ex. « MAISON DUPONT PESSAC » → Maison Dupont). Les autres sont regroupés dans « Autres ». Une colonne <code>enseigne</code> dans le fichier est prioritaire. Les services viennent de la colonne <code>services</code> (séparés par des virgules).', 'saito-store-locator' ), saito_sl_help_tags() ); ?></p>
+						<p class="description"><?php echo wp_kses( __( 'One chain per line. A store whose name starts with a chain is linked to it (e.g. "MAISON DUPONT PESSAC" → Maison Dupont). The others are grouped under "Others". An <code>enseigne</code> column in the file takes priority. Services come from the <code>services</code> column (separated by commas).', 'saito-store-locator' ), saito_sl_help_tags() ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="saito-sl-highlight"><?php esc_html_e( 'Magasins mis en avant', 'saito-store-locator' ); ?></label></th>
+					<th scope="row"><label for="saito-sl-highlight"><?php esc_html_e( 'Featured stores', 'saito-store-locator' ); ?></label></th>
 					<td>
-						<input type="text" id="saito-sl-highlight" class="regular-text" name="<?php echo esc_attr( $name ); ?>[highlight]" value="<?php echo esc_attr( $s['highlight'] ); ?>" placeholder="<?php esc_attr_e( 'Conseil personnalisé', 'saito-store-locator' ); ?>">
-						<p class="description"><?php echo wp_kses( __( 'Les magasins dont la colonne <code>icone</code> vaut « signature » ont un marqueur distinct. Indiquez ici le service qu\'ils proposent : il est ajouté à leur fiche et aux filtres. Laisser vide pour n\'afficher que le marqueur.', 'saito-store-locator' ), saito_sl_help_tags() ); ?></p>
+						<input type="text" id="saito-sl-highlight" class="regular-text" name="<?php echo esc_attr( $name ); ?>[highlight]" value="<?php echo esc_attr( $s['highlight'] ); ?>" placeholder="<?php esc_attr_e( 'Personalized advice', 'saito-store-locator' ); ?>">
+						<p class="description"><?php echo wp_kses( __( 'Stores whose <code>icone</code> column is set to "signature" have a distinct marker. Enter the service they offer here: it is added to their page and to the filters. Leave empty to display only the marker.', 'saito-store-locator' ), saito_sl_help_tags() ); ?></p>
 					</td>
 				</tr>
 			</table>
@@ -726,45 +726,45 @@ function saito_sl_render_settings_page() {
 			<h2 class="title"><?php esc_html_e( 'Google Sheets', 'saito-store-locator' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="saito-sl-sheet"><?php esc_html_e( 'Adresse de la feuille', 'saito-store-locator' ); ?></label></th>
+					<th scope="row"><label for="saito-sl-sheet"><?php esc_html_e( 'Sheet address', 'saito-store-locator' ); ?></label></th>
 					<td>
 						<input type="url" id="saito-sl-sheet" class="large-text code" name="<?php echo esc_attr( $name ); ?>[sheet_url]" value="<?php echo esc_attr( $s['sheet_url'] ); ?>" placeholder="https://docs.google.com/spreadsheets/d/…/edit#gid=0">
-						<p class="description"><?php esc_html_e( 'Collez simplement l\'adresse de la feuille (copiée depuis le navigateur). Elle doit être partagée en lecture : Partager > Accès général > « Tous les utilisateurs disposant du lien ». L\'onglet utilisé est celui affiché dans l\'adresse (gid).', 'saito-store-locator' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Simply paste the sheet address (copied from the browser). It must be shared for viewing: Share > General access > "Anyone with the link". The tab used is the one shown in the address (gid).', 'saito-store-locator' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Synchronisation automatique', 'saito-store-locator' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Automatic sync', 'saito-store-locator' ); ?></th>
 					<td>
-						<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[sync_auto]" value="1" <?php checked( $s['sync_auto'] ); ?>> <?php esc_html_e( 'Mettre à jour les magasins chaque jour depuis la feuille', 'saito-store-locator' ); ?></label>
-						<p class="description"><?php esc_html_e( 'Par sécurité, la mise à jour automatique est bloquée si la feuille contient moins de la moitié des magasins actuellement en ligne.', 'saito-store-locator' ); ?></p>
+						<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[sync_auto]" value="1" <?php checked( $s['sync_auto'] ); ?>> <?php esc_html_e( 'Update stores from the sheet every day', 'saito-store-locator' ); ?></label>
+						<p class="description"><?php esc_html_e( 'For safety, the automatic update is blocked if the sheet contains fewer than half of the stores currently live.', 'saito-store-locator' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="saito-sl-alert"><?php esc_html_e( 'E-mail d\'alerte', 'saito-store-locator' ); ?></label></th>
+					<th scope="row"><label for="saito-sl-alert"><?php esc_html_e( 'Alert email', 'saito-store-locator' ); ?></label></th>
 					<td>
 						<input type="email" id="saito-sl-alert" class="regular-text" name="<?php echo esc_attr( $name ); ?>[alert_email]" value="<?php echo esc_attr( $s['alert_email'] ); ?>">
-						<p class="description"><?php esc_html_e( 'Prévenu si la synchronisation automatique échoue (feuille inaccessible, colonnes modifiées, feuille vidée…). Au plus un e-mail par jour. Laisser vide pour ne pas être alerté.', 'saito-store-locator' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Notified if the automatic sync fails (sheet unreachable, columns changed, sheet emptied…). At most one email per day. Leave empty to receive no alerts.', 'saito-store-locator' ); ?></p>
 					</td>
 				</tr>
 			</table>
 
-			<h2 class="title"><?php esc_html_e( 'Référencement', 'saito-store-locator' ); ?></h2>
+			<h2 class="title"><?php esc_html_e( 'SEO', 'saito-store-locator' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Données structurées', 'saito-store-locator' ); ?></th>
-					<td><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[jsonld]" value="1" <?php checked( $s['jsonld'] ); ?>> <?php esc_html_e( 'Décrire les magasins aux moteurs de recherche (JSON-LD schema.org/Store) sur la page du store locator', 'saito-store-locator' ); ?></label></td>
+					<th scope="row"><?php esc_html_e( 'Structured data', 'saito-store-locator' ); ?></th>
+					<td><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[jsonld]" value="1" <?php checked( $s['jsonld'] ); ?>> <?php esc_html_e( 'Describe the stores to search engines (JSON-LD schema.org/Store) on the store locator page', 'saito-store-locator' ); ?></label></td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="saito-sl-own-brand"><?php esc_html_e( 'Marque vendue', 'saito-store-locator' ); ?></label></th>
+					<th scope="row"><label for="saito-sl-own-brand"><?php esc_html_e( 'Brand sold', 'saito-store-locator' ); ?></label></th>
 					<td>
 						<input type="text" id="saito-sl-own-brand" class="regular-text" name="<?php echo esc_attr( $name ); ?>[own_brand]" value="<?php echo esc_attr( $s['own_brand'] ); ?>" placeholder="<?php echo esc_attr( wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ); ?>">
 						<?php /* translators: %s: marque vendue. */ ?>
-						<p class="description"><?php echo esc_html( sprintf( __( 'Chaque revendeur est déclaré aux moteurs de recherche comme vendant les produits de cette marque (offre schema.org) : c\'est ce qui permet de répondre à « où acheter %s près de chez moi ». Vide : nom du site.', 'saito-store-locator' ), saito_sl_own_brand() ) ); ?></p>
+						<p class="description"><?php echo esc_html( sprintf( __( 'Each retailer is declared to search engines as selling this brand\'s products (schema.org offer): this is what makes it possible to answer "where to buy %s near me". Empty: site name.', 'saito-store-locator' ), saito_sl_own_brand() ) ); ?></p>
 					</td>
 				</tr>
 			</table>
 
-			<?php submit_button( __( 'Enregistrer', 'saito-store-locator' ) ); ?>
+			<?php submit_button( __( 'Save', 'saito-store-locator' ) ); ?>
 		</form>
 	</div>
 	<?php

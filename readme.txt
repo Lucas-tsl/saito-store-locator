@@ -5,7 +5,7 @@ Tags: store locator, dealer locator, shop locator, branch locator, stockist
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,7 +49,7 @@ The admin interface and visitor texts are in French and English, following the l
 
 1. Upload the `saito-store-locator` folder to `/wp-content/plugins/`, or install the plugin from the **Plugins → Add New** screen.
 2. Activate the plugin.
-3. Go to **Saito → Points de vente** and import your stores (CSV file, or the address of a Google Sheets sheet in the **Paramètres** tab of the same page).
+3. Go to **Saito → Stores** and import your stores (CSV file, or the address of a Google Sheets sheet in the **Settings** tab of the same page).
 4. Add the `[saito_store_locator]` shortcode to a page.
 
 Recognized CSV columns: `name`, `latitude`, `longitude` (required), `id_store`, `active`, `address1`, `address2`, `postcode`, `city`, `country`, `phone`, `website`, `enseigne` (brand), `services`, `horaires` (opening hours), `icone` (`signature` for a highlighted marker). French column names (`nom`, `ville`, `code postal`…) are accepted too.
@@ -97,7 +97,7 @@ When an administrator clicks "Sync now", or once a day if the automatic sync is 
 Terms: https://policies.google.com/terms — Privacy policy: https://policies.google.com/privacy
 
 **Directions links**
-The "J'y vais" menu contains links to Google Maps, Apple Maps and Waze with the store's coordinates (and the visitor's position if they used "Around me"). Nothing is sent unless the visitor clicks one of these links.
+The directions menu contains links to Google Maps, Apple Maps and Waze with the store's coordinates (and the visitor's position if they used "Around me"). Nothing is sent unless the visitor clicks one of these links.
 Google: https://policies.google.com/privacy — Apple: https://www.apple.com/legal/privacy/ — Waze: https://www.waze.com/legal/privacy
 
 == Screenshots ==
@@ -108,6 +108,10 @@ Google: https://policies.google.com/privacy — Apple: https://www.apple.com/leg
 4. The import report shown before the new list goes live.
 
 == Changelog ==
+
+= 1.0.8 =
+* The texts of the plugin are now written in English, so that it can be translated into any language on translate.wordpress.org. French is still built in: nothing changes on a French site.
+* On sites in another language without a translation yet, texts now appear in English instead of French.
 
 = 1.0.7 =
 * New "Buy me a coffee" link next to the plugin on the Plugins screen, for those who want to support its development.

@@ -64,7 +64,7 @@ $full = array(
 );
 $desc = saito_sl_store_seo_description( $full );
 saito_sl_assert( 'description SEO : adresse, horaires et téléphone', true, false !== strpos( $desc, '33600 Pessac' ) && false !== strpos( $desc, 'Lun-Sam 9h-19h' ) && false !== strpos( $desc, '05 56 00 00 00' ) );
-saito_sl_assert( 'titre SEO avec la ville', 'Maison Dupont Pessac : adresse, horaires et téléphone', saito_sl_store_seo_title( $full ) );
+saito_sl_assert( 'titre SEO avec la ville', 'Maison Dupont Pessac: address, opening hours and phone number', saito_sl_store_seo_title( $full ) );
 
 $schema = saito_sl_store_schema( $full );
 saito_sl_assert( 'schema.org : le revendeur vend la marque du site', 'Boutique Exemple', $schema['makesOffer']['itemOffered']['brand']['name'] );

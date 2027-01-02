@@ -275,7 +275,7 @@
 	 * (mêmes règles que includes/store.php)
 	 * ---------------------------------------------------------------- */
 
-	var OTHER_BRAND = (CFG.labels && CFG.labels.otherBrand) || __('Autres', 'saito-store-locator');
+	var OTHER_BRAND = (CFG.labels && CFG.labels.otherBrand) || __('Others', 'saito-store-locator');
 	var SIGNATURE = (CFG.labels && CFG.labels.signature) || '';
 	var LOCALE = CFG.locale || 'fr-FR';
 	var IS_ENGLISH = LOCALE.indexOf('en') === 0;
@@ -427,13 +427,13 @@
 		for (var i = 0; i < today.length; i++) {
 			if (now.minutes >= toMinutes(today[i][0]) && now.minutes < toMinutes(today[i][1])) {
 				/* translators: %s: heure de fermeture. */
-				return { open: true, text: sprintf(__('Ouvert · ferme à %s', 'saito-store-locator'), formatTime(today[i][1])) };
+				return { open: true, text: sprintf(__('Open · closes at %s', 'saito-store-locator'), formatTime(today[i][1])) };
 			}
 		}
 		for (var j = 0; j < today.length; j++) {
 			if (toMinutes(today[j][0]) > now.minutes) {
 				/* translators: %s: heure d'ouverture. */
-				return { open: false, text: sprintf(__('Fermé · ouvre à %s', 'saito-store-locator'), formatTime(today[j][0])) };
+				return { open: false, text: sprintf(__('Closed · opens at %s', 'saito-store-locator'), formatTime(today[j][0])) };
 			}
 		}
 		for (var k = 1; k <= 7; k++) {
@@ -441,13 +441,13 @@
 			if (slots.length) {
 				var text = k === 1
 					/* translators: %s: heure d'ouverture. */
-					? sprintf(__('Fermé · ouvre demain à %s', 'saito-store-locator'), formatTime(slots[0][0]))
+					? sprintf(__('Closed · opens tomorrow at %s', 'saito-store-locator'), formatTime(slots[0][0]))
 					/* translators: 1: jour de la semaine, 2: heure d'ouverture. */
-					: sprintf(__('Fermé · ouvre %1$s à %2$s', 'saito-store-locator'), inlineDayName((now.day + k) % 7), formatTime(slots[0][0]));
+					: sprintf(__('Closed · opens %1$s at %2$s', 'saito-store-locator'), inlineDayName((now.day + k) % 7), formatTime(slots[0][0]));
 				return { open: false, text: text };
 			}
 		}
-		return { open: false, text: __('Fermé', 'saito-store-locator') };
+		return { open: false, text: __('Closed', 'saito-store-locator') };
 	}
 
 	function isMobile() {
@@ -529,7 +529,7 @@
 		var preferred = memory.get('app');
 		var links = [
 			{ key: 'google', label: 'Google Maps', url: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) + (from ? '&origin=' + encodeURIComponent(from) : '') },
-			{ key: 'apple', label: __('Apple Plans', 'saito-store-locator'), url: 'https://maps.apple.com/?daddr=' + encodeURIComponent(dest) + '&dirflg=d' + (from ? '&saddr=' + encodeURIComponent(from) : '') },
+			{ key: 'apple', label: __('Apple Maps', 'saito-store-locator'), url: 'https://maps.apple.com/?daddr=' + encodeURIComponent(dest) + '&dirflg=d' + (from ? '&saddr=' + encodeURIComponent(from) : '') },
 			{ key: 'waze', label: 'Waze', url: 'https://waze.com/ul?ll=' + encodeURIComponent(dest) + '&navigate=yes' }
 		];
 		return links.sort(function (a, b) {
@@ -540,20 +540,20 @@
 	/** Bouton « J'Y VAIS » qui déplie le choix de l'application d'itinéraire. */
 	function directionsMenu(store, origin) {
 		var details = el('details', 'saito-sl__go');
-		var summary = el('summary', 'saito-sl__btn', __('J\'Y VAIS', 'saito-store-locator'));
+		var summary = el('summary', 'saito-sl__btn', __('GET DIRECTIONS', 'saito-store-locator'));
 		/* translators: %s: nom du magasin. */
-		summary.setAttribute('aria-label', sprintf(__('J\'y vais : choisir l\'application d\'itinéraire vers %s', 'saito-store-locator'), store.title));
+		summary.setAttribute('aria-label', sprintf(__('Get directions: choose the directions app to %s', 'saito-store-locator'), store.title));
 		details.appendChild(summary);
 		var menu = el('div', 'saito-sl__go-menu');
 		menu.setAttribute('role', 'group');
-		menu.setAttribute('aria-label', __('Itinéraire avec', 'saito-store-locator'));
+		menu.setAttribute('aria-label', __('Directions with', 'saito-store-locator'));
 		directionsLinks(store, origin).forEach(function (app) {
 			var link = el('a', 'saito-sl__go-link saito-sl__go-link--' + app.key, app.label);
 			link.href = app.url;
 			link.target = '_blank';
 			link.rel = 'noopener';
 			/* translators: 1: nom du magasin, 2: application d'itinéraire (Google Maps, Apple Plans, Waze). */
-			link.setAttribute('aria-label', sprintf(__('Itinéraire vers %1$s avec %2$s (nouvel onglet)', 'saito-store-locator'), store.title, app.label));
+			link.setAttribute('aria-label', sprintf(__('Directions to %1$s with %2$s (new tab)', 'saito-store-locator'), store.title, app.label));
 			link.addEventListener('click', function () {
 				memory.set('app', app.key);
 			});
@@ -648,7 +648,7 @@
 	StoreLocator.prototype.initMap = function () {
 		var tiles = CFG.tiles || {};
 		this.map = L.map(this.mapEl, { center: FRANCE_CENTER, zoom: 6, zoomControl: false });
-		L.control.zoom({ position: 'topright', zoomInTitle: __('Zoomer', 'saito-store-locator'), zoomOutTitle: __('Dézoomer', 'saito-store-locator') }).addTo(this.map);
+		L.control.zoom({ position: 'topright', zoomInTitle: __('Zoom in', 'saito-store-locator'), zoomOutTitle: __('Zoom out', 'saito-store-locator') }).addTo(this.map);
 		this.map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>'); // Sans drapeau : noir et blanc uniquement.
 		L.tileLayer(tiles.url, {
 			attribution: tiles.attribution,
@@ -664,7 +664,7 @@
 			disableClusteringAtZoom: 13,
 			chunkedLoading: true,
 			clusterLabel: function (cluster) {
-				return sprintf(__('%d points de vente', 'saito-store-locator'), cluster.getChildCount());
+				return sprintf(__('%d stores', 'saito-store-locator'), cluster.getChildCount());
 			},
 			iconCreateFunction: function (cluster) {
 				var count = cluster.getChildCount();
@@ -710,14 +710,14 @@
 		mapEl.addEventListener('wheel', function (event) {
 			if (!event.ctrlKey && !event.metaKey) {
 				event.stopPropagation();
-				showHint(isMac ? __('Utilisez ⌘ + molette pour zoomer sur la carte', 'saito-store-locator') : __('Utilisez Ctrl + molette pour zoomer sur la carte', 'saito-store-locator'));
+				showHint(isMac ? __('Use ⌘ + scroll to zoom the map', 'saito-store-locator') : __('Use Ctrl + scroll to zoom the map', 'saito-store-locator'));
 			}
 		}, { capture: true, passive: true });
 		if (window.matchMedia('(pointer: coarse)').matches) {
 			map.dragging.disable();
 			mapEl.addEventListener('touchmove', function (event) {
 				if (event.touches.length === 1) {
-					showHint(__('Utilisez deux doigts pour déplacer la carte', 'saito-store-locator'));
+					showHint(__('Use two fingers to move the map', 'saito-store-locator'));
 				}
 			}, { passive: true });
 		}
@@ -825,14 +825,14 @@
 		Array.prototype.forEach.call(this.viewButtons, function (button) {
 			if (button.getAttribute('data-view') === 'list') {
 				/* translators: %d: nombre de points de vente dans la liste. */
-				button.textContent = count ? sprintf(__('Liste (%d)', 'saito-store-locator'), count) : __('Liste', 'saito-store-locator');
+				button.textContent = count ? sprintf(__('List (%d)', 'saito-store-locator'), count) : __('List', 'saito-store-locator');
 			}
 		});
 		/* translators: %d: nombre de points de vente. */
-		var counted = sprintf(_n('%d point de vente', '%d points de vente', count, 'saito-store-locator'), count);
+		var counted = sprintf(_n('%d store', '%d stores', count, 'saito-store-locator'), count);
 		this.panelTitle.textContent = count
 			? counted + (this.listContext ? ' ' + this.listContext : '')
-			: __('Points de vente', 'saito-store-locator');
+			: __('Stores', 'saito-store-locator');
 	};
 
 	/* ---------- Filtres par enseigne et service ---------- */
@@ -889,7 +889,7 @@
 			return button;
 		};
 		this.filtersEl.textContent = '';
-		this.filtersEl.appendChild(chip('all', '', __('Tous', 'saito-store-locator'), this.stores.length));
+		this.filtersEl.appendChild(chip('all', '', __('All', 'saito-store-locator'), this.stores.length));
 		if (brands.length > 1) {
 			brands.forEach(function (b) {
 				self.filtersEl.appendChild(chip('brand', b, b, brandCounts[b]));
@@ -948,10 +948,10 @@
 		} else if (this.lastSearch) {
 			this.showNearest(this.lastSearch.lat, this.lastSearch.lng, this.lastSearch.options, true);
 		} else if (!visible.length) {
-			this.setStatus(__('Aucun point de vente ne correspond à ces filtres.', 'saito-store-locator'), true);
+			this.setStatus(__('No stores match these filters.', 'saito-store-locator'), true);
 		} else {
 			/* translators: %d: nombre de points de vente. */
-			this.setStatus(visible.length === this.markers.length ? '' : sprintf(_n('%d point de vente correspond à ces filtres.', '%d points de vente correspondent à ces filtres.', visible.length, 'saito-store-locator'), visible.length));
+			this.setStatus(visible.length === this.markers.length ? '' : sprintf(_n('%d store matches these filters.', '%d stores match these filters.', visible.length, 'saito-store-locator'), visible.length));
 		}
 	};
 
@@ -994,7 +994,7 @@
 				self.restoreLastSearch();
 			})
 			.catch(function (error) {
-				self.setStatus(__('Impossible de charger la liste des points de vente. Veuillez réessayer plus tard.', 'saito-store-locator'), true);
+				self.setStatus(__('Unable to load the store list. Please try again later.', 'saito-store-locator'), true);
 				if (window.console) {
 					window.console.error('[Saito Store Locator]', error);
 				}
@@ -1066,13 +1066,13 @@
 	/** Lien « Voir la fiche » : vraie URL (indexable), ouverte dans la fenêtre de détail. */
 	StoreLocator.prototype.sheetLink = function (store, label) {
 		var self = this;
-		var link = el('a', 'saito-sl__more', label || __('Voir la fiche', 'saito-store-locator'));
+		var link = el('a', 'saito-sl__more', label || __('View store', 'saito-store-locator'));
 		if (!store.slug) {
 			return null;
 		}
 		link.href = this.storeUrl(store);
 		/* translators: %s: nom du magasin. */
-		link.setAttribute('aria-label', sprintf(__('Voir la fiche de %s', 'saito-store-locator'), store.title));
+		link.setAttribute('aria-label', sprintf(__('View %s', 'saito-store-locator'), store.title));
 		link.addEventListener('click', function (event) {
 			if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) {
 				return; // Ouvrir dans un nouvel onglet : comportement normal.
@@ -1180,7 +1180,7 @@
 		this.hideArea();
 		return loadStores().then(function (stores) {
 			if (!stores.length) {
-				self.setStatus(__('Aucun point de vente n\'est disponible pour le moment.', 'saito-store-locator'), true);
+				self.setStatus(__('No stores are available at the moment.', 'saito-store-locator'), true);
 				return;
 			}
 			var pool = stores.filter(function (s) {
@@ -1189,7 +1189,7 @@
 			if (!pool.length) {
 				self.renderResults([]);
 				self.updateListCount(0, '');
-				self.setStatus(__('Aucun point de vente ne correspond à ces filtres.', 'saito-store-locator'), true);
+				self.setStatus(__('No stores match these filters.', 'saito-store-locator'), true);
 				return;
 			}
 			var ranked = pool
@@ -1212,7 +1212,7 @@
 			self.resultPool = ranked;
 			self.renderResults(list);
 			/* translators: %s: ville ou code postal recherché. */
-			var where = options.here ? __('autour de vous', 'saito-store-locator') : sprintf(__('près de %s', 'saito-store-locator'), options.label);
+			var where = options.here ? __('near you', 'saito-store-locator') : sprintf(__('near %s', 'saito-store-locator'), options.label);
 			self.updateListCount(list.length, where);
 			if (isMobile() && !fromFilter) {
 				self.setView(options.focusStore ? 'map' : 'list');
@@ -1237,13 +1237,13 @@
 			var count = list.length;
 			var text = options.here
 				/* translators: %d: nombre de points de vente. */
-				? sprintf(_n('Le point de vente le plus proche de votre position.', 'Les %d points de vente les plus proches de votre position.', count, 'saito-store-locator'), count)
+				? sprintf(_n('The store nearest to your location.', 'The %d stores nearest to your location.', count, 'saito-store-locator'), count)
 				/* translators: 1: nombre de points de vente, 2: ville ou code postal recherché. */
-				: sprintf(_n('Le point de vente le plus proche de %2$s.', 'Les %1$d points de vente les plus proches de %2$s.', count, 'saito-store-locator'), count, options.label);
+				: sprintf(_n('The store nearest to %2$s.', 'The %1$d stores nearest to %2$s.', count, 'saito-store-locator'), count, options.label);
 			/* translators: %s: résultat de la recherche (« Les 4 points de vente les plus proches de Lyon. »). */
-			self.setStatus(options.restored ? sprintf(__('Votre dernière recherche : %s', 'saito-store-locator'), text) : text);
+			self.setStatus(options.restored ? sprintf(__('Your last search: %s', 'saito-store-locator'), text) : text);
 		}).catch(function () {
-			self.setStatus(__('Impossible de charger la liste des points de vente. Veuillez réessayer plus tard.', 'saito-store-locator'), true);
+			self.setStatus(__('Unable to load the store list. Please try again later.', 'saito-store-locator'), true);
 		});
 	};
 
@@ -1274,7 +1274,7 @@
 			var title = el('button', 'saito-sl__card-title', store.short);
 			title.type = 'button';
 			/* translators: %s: nom du magasin. */
-			title.setAttribute('aria-label', sprintf(__('%s — afficher sur la carte', 'saito-store-locator'), store.title));
+			title.setAttribute('aria-label', sprintf(__('%s (show on map)', 'saito-store-locator'), store.title));
 			heading.appendChild(title);
 			card.appendChild(heading);
 
@@ -1326,7 +1326,7 @@
 
 	StoreLocator.prototype.bindMore = function () {
 		var self = this;
-		this.moreBtn = el('button', 'saito-sl__btn saito-sl__btn--ghost saito-sl__more-results', __('Voir plus de points de vente', 'saito-store-locator'));
+		this.moreBtn = el('button', 'saito-sl__btn saito-sl__btn--ghost saito-sl__more-results', __('See more stores', 'saito-store-locator'));
 		this.moreBtn.type = 'button';
 		this.moreBtn.hidden = true;
 		this.resultsEl.insertAdjacentElement('afterend', this.moreBtn);
@@ -1341,7 +1341,7 @@
 			self.appendResults(next);
 			self.updateListCount(self.shown.length);
 			/* translators: %d: nombre de points de vente affichés. */
-			self.setStatus(sprintf(_n('%d point de vente affiché.', '%d points de vente affichés.', self.shown.length, 'saito-store-locator'), self.shown.length));
+			self.setStatus(sprintf(_n('%d store displayed.', '%d stores displayed.', self.shown.length, 'saito-store-locator'), self.shown.length));
 			var card = self.resultsEl.children[first];
 			if (card) {
 				var button = card.querySelector('.saito-sl__card-title');
@@ -1372,7 +1372,7 @@
 		this.areaBtn.type = 'button';
 		this.areaBtn.hidden = true;
 		this.areaBtn.innerHTML = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z"/></svg>';
-		this.areaBtn.appendChild(document.createTextNode(__('Rechercher dans cette zone', 'saito-store-locator')));
+		this.areaBtn.appendChild(document.createTextNode(__('Search this area', 'saito-store-locator')));
 		body.appendChild(this.areaBtn);
 		this.areaBtn.addEventListener('click', function () {
 			self.searchArea();
@@ -1398,7 +1398,7 @@
 		var bounds = this.map.getBounds();
 		var center = this.map.getCenter();
 		this.hideArea();
-		this.lastSearch = { lat: center.lat, lng: center.lng, options: { label: __('cette zone', 'saito-store-locator'), area: true } };
+		this.lastSearch = { lat: center.lat, lng: center.lng, options: { label: __('this area', 'saito-store-locator'), area: true } };
 		var ranked = this.stores
 			.filter(function (s) {
 				return self.matches(s) && bounds.contains([s.lat, s.lng]);
@@ -1412,15 +1412,15 @@
 		this.resultPool = ranked;
 		var list = ranked.slice(0, Math.max(this.resultsCount, 8));
 		this.renderResults(list);
-		this.updateListCount(list.length, __('dans cette zone', 'saito-store-locator'));
+		this.updateListCount(list.length, __('in this area', 'saito-store-locator'));
 		if (!ranked.length) {
-			this.setStatus(__('Aucun point de vente dans cette zone. Dézoomez ou déplacez la carte.', 'saito-store-locator'), true);
+			this.setStatus(__('No stores in this area. Zoom out or move the map.', 'saito-store-locator'), true);
 			return;
 		}
 		/* translators: %d: nombre de points de vente dans la zone visible. */
-		var found = sprintf(_n('%d point de vente dans cette zone.', '%d points de vente dans cette zone.', ranked.length, 'saito-store-locator'), ranked.length);
+		var found = sprintf(_n('%d store in this area.', '%d stores in this area.', ranked.length, 'saito-store-locator'), ranked.length);
 		/* translators: %d: nombre de points de vente affichés dans la liste. */
-		this.setStatus(found + (ranked.length > list.length ? ' ' + sprintf(__('%d affichés.', 'saito-store-locator'), list.length) : ''));
+		this.setStatus(found + (ranked.length > list.length ? ' ' + sprintf(__('%d displayed.', 'saito-store-locator'), list.length) : ''));
 		if (this.root.classList.contains('is-panel-collapsed')) {
 			this.panelOpen.click();
 		}
@@ -1506,14 +1506,14 @@
 			});
 		if (this.userPosition) {
 			/* translators: %s: distance (« 3,2 km »). */
-			address.appendChild(el('span', 'saito-sl__distance', ' · ' + sprintf(__('à %s', 'saito-store-locator'), formatDistance(distanceKm(this.userPosition.lat, this.userPosition.lng, store.lat, store.lng)))));
+			address.appendChild(el('span', 'saito-sl__distance', ' · ' + sprintf(__('%s away', 'saito-store-locator'), formatDistance(distanceKm(this.userPosition.lat, this.userPosition.lng, store.lat, store.lng)))));
 		}
-		fact(__('Adresse', 'saito-store-locator'), address);
+		fact(__('Address', 'saito-store-locator'), address);
 
 		if (store.phone) {
 			var phone = el('a', '', formatPhone(store.phone));
 			phone.href = 'tel:' + store.phone.replace(/[^0-9+]/g, '');
-			fact(__('Téléphone', 'saito-store-locator'), phone);
+			fact(__('Phone', 'saito-store-locator'), phone);
 		}
 
 		if (Array.isArray(store.hours) && store.hours.length === 7) {
@@ -1532,11 +1532,11 @@
 				var slots = store.hours[i] || [];
 				tr.appendChild(el('td', '', slots.length ? slots.map(function (s) {
 					return formatTime(s[0]) + ' – ' + formatTime(s[1]);
-				}).join(', ') : __('Fermé', 'saito-store-locator')));
+				}).join(', ') : __('Closed', 'saito-store-locator')));
 				tbody.appendChild(tr);
 			});
 			table.appendChild(tbody);
-			fact(__('Horaires', 'saito-store-locator'), table);
+			fact(__('Opening hours', 'saito-store-locator'), table);
 		} else if (store.hoursText) {
 			var text = el('div');
 			store.hoursText.split('\n').forEach(function (line, i) {
@@ -1545,7 +1545,7 @@
 				}
 				text.appendChild(document.createTextNode(line));
 			});
-			fact(__('Horaires', 'saito-store-locator'), text);
+			fact(__('Opening hours', 'saito-store-locator'), text);
 		}
 
 		if (store.serviceList.length) {
@@ -1561,7 +1561,7 @@
 			site.href = store.website;
 			site.target = '_blank';
 			site.rel = 'noopener';
-			fact(__('Site web', 'saito-store-locator'), site);
+			fact(__('Website', 'saito-store-locator'), site);
 		}
 		sheet.appendChild(facts);
 
@@ -1590,7 +1590,7 @@
 		}
 		this.root.classList.add('has-modal');
 		/* translators: 1: nom du magasin, 2: titre de la page. */
-		document.title = sprintf(__('%1$s : adresse, horaires et téléphone – %2$s', 'saito-store-locator'), store.title, this.baseTitle);
+		document.title = sprintf(__('%1$s: address, opening hours and phone number – %2$s', 'saito-store-locator'), store.title, this.baseTitle);
 		var url = this.storeUrl(store);
 		if (options.push && window.location.href !== url) {
 			window.history.pushState(historyState({ saitoSl: store.slug }), '', url);
@@ -1779,7 +1779,7 @@
 				self.renderSuggestions();
 			})
 			.catch(function () {
-				self.renderMessage(__('La recherche est momentanément indisponible.', 'saito-store-locator'));
+				self.renderMessage(__('Search is temporarily unavailable.', 'saito-store-locator'));
 			});
 	};
 
@@ -1799,7 +1799,7 @@
 		this.input.removeAttribute('aria-activedescendant');
 
 		if (!this.suggestions.length) {
-			this.renderMessage(__('Aucun résultat. Essayez un code postal ou une ville voisine.', 'saito-store-locator'));
+			this.renderMessage(__('No results. Try a postcode or a nearby city.', 'saito-store-locator'));
 			return;
 		}
 
@@ -1818,7 +1818,7 @@
 			} else {
 				li.appendChild(el('span', 'saito-sl__suggestion-main', s.store.name));
 				/* translators: %s: ville du magasin. */
-				li.appendChild(el('span', 'saito-sl__suggestion-meta', sprintf(__('Magasin · %s', 'saito-store-locator'), s.store.city)));
+				li.appendChild(el('span', 'saito-sl__suggestion-meta', sprintf(__('Store · %s', 'saito-store-locator'), s.store.city)));
 			}
 			self.listbox.appendChild(li);
 		});
@@ -1903,7 +1903,7 @@
 		btn.disabled = true;
 		btn.setAttribute('aria-busy', 'true');
 		if (explicit) {
-			this.setStatus(__('Localisation en cours…', 'saito-store-locator'));
+			this.setStatus(__('Finding your location…', 'saito-store-locator'));
 		}
 
 		navigator.geolocation.getCurrentPosition(
@@ -1920,15 +1920,15 @@
 				if (!self.userMarker) {
 					self.userMarker = L.marker([lat, lng], {
 						icon: getUserIcon(),
-						title: __('Votre position', 'saito-store-locator'),
-						alt: __('Votre position', 'saito-store-locator'),
+						title: __('Your location', 'saito-store-locator'),
+						alt: __('Your location', 'saito-store-locator'),
 						zIndexOffset: 1000
-					}).bindPopup(__('Vous êtes ici !', 'saito-store-locator')).addTo(self.map);
+					}).bindPopup(__('You are here!', 'saito-store-locator')).addTo(self.map);
 				} else {
 					self.userMarker.setLatLng([lat, lng]);
 				}
 				self.input.value = '';
-				self.showNearest(lat, lng, { label: __('votre position', 'saito-store-locator'), here: true });
+				self.showNearest(lat, lng, { label: __('your location', 'saito-store-locator'), here: true });
 			},
 			function (error) {
 				btn.disabled = false;
@@ -1937,8 +1937,8 @@
 					return;
 				}
 				var message = error && error.code === 1
-					? __('La géolocalisation a été refusée. Saisissez votre ville ou votre code postal ci-dessus.', 'saito-store-locator')
-					: __('Votre position n\'a pas pu être déterminée. Saisissez votre ville ou votre code postal ci-dessus.', 'saito-store-locator');
+					? __('Location access was denied. Enter your city or postcode above.', 'saito-store-locator')
+					: __('Your location could not be determined. Enter your city or postcode above.', 'saito-store-locator');
 				self.setStatus(message, true);
 			},
 			{ enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }

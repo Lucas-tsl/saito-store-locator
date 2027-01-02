@@ -16,13 +16,13 @@ defined( 'ABSPATH' ) || exit;
  */
 function saito_sl_day_names() {
 	return array(
-		__( 'Lundi', 'saito-store-locator' ),
-		__( 'Mardi', 'saito-store-locator' ),
-		__( 'Mercredi', 'saito-store-locator' ),
-		__( 'Jeudi', 'saito-store-locator' ),
-		__( 'Vendredi', 'saito-store-locator' ),
-		__( 'Samedi', 'saito-store-locator' ),
-		__( 'Dimanche', 'saito-store-locator' ),
+		__( 'Monday', 'saito-store-locator' ),
+		__( 'Tuesday', 'saito-store-locator' ),
+		__( 'Wednesday', 'saito-store-locator' ),
+		__( 'Thursday', 'saito-store-locator' ),
+		__( 'Friday', 'saito-store-locator' ),
+		__( 'Saturday', 'saito-store-locator' ),
+		__( 'Sunday', 'saito-store-locator' ),
 	);
 }
 
