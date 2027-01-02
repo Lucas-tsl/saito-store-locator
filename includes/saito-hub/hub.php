@@ -32,6 +32,7 @@ require_once __DIR__ . '/i18n.php';
 
 define( 'SAITO_HUB_MENU', 'saito' );
 define( 'SAITO_HUB_DOCS_PAGE', 'saito-docs' );
+define( 'SAITO_HUB_SUPPORT_URL', 'https://buymeacoffee.com/lucastsl' );
 // Anciens réglages de la page Outils (CSS et JavaScript additionnels), retirée
 // en 1.4.0 : les règles des plugins de WordPress.org n'autorisent plus
 // l'enregistrement de code libre. Lus une dernière fois pour la reprise
@@ -225,6 +226,29 @@ function saito_hub_page_header( $title ) {
 		<h1><?php echo esc_html( $title ); ?></h1>
 	</div>
 	<?php
+}
+
+/* -------------------------------------------------------------------------
+ * Écran Extensions
+ * ---------------------------------------------------------------------- */
+
+add_filter( 'plugin_action_links', 'saito_hub_support_link', 10, 2 );
+/**
+ * Lien « Offrir un café » des plugins Saito actifs, reconnus à leur copie du
+ * hub. Ce filtre passe avant plugin_action_links_{plugin}, où les plugins
+ * ajoutent « Réglages » en tête : le lien se retrouve juste après.
+ *
+ * @param array  $links Liens du plugin.
+ * @param string $file  Fichier principal, relatif au dossier des plugins.
+ * @return array
+ */
+function saito_hub_support_link( $links, $file ) {
+	$folder = dirname( $file );
+	if ( '.' === $folder || ! is_plugin_active( $file ) || ! is_file( WP_PLUGIN_DIR . '/' . $folder . '/includes/saito-hub/load.php' ) ) {
+		return $links;
+	}
+	$link = sprintf( '<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>', esc_url( SAITO_HUB_SUPPORT_URL ), esc_html__( 'Offrir un café', 'saito-store-locator' ) );
+	return array_merge( array( 'saito-support' => $link ), $links );
 }
 
 /* -------------------------------------------------------------------------

@@ -3,7 +3,7 @@
  * Plugin Name: Saito Store Locator
  * Plugin URI: https://github.com/Lucas-tsl/saito-store-locator
  * Description: Carte des points de vente : recherche par ville, code postal, nom ou position, fiches magasin indexables, import CSV et synchronisation Google Sheets.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Troteseil Lucas
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAITO_SL_VERSION', '1.0.6' );
+define( 'SAITO_SL_VERSION', '1.0.7' );
 define( 'SAITO_SL_FILE', __FILE__ );
 define( 'SAITO_SL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAITO_SL_URL', plugin_dir_url( __FILE__ ) );
