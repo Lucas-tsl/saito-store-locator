@@ -1,10 +1,10 @@
 === Saito Store Locator ===
 Contributors: lucastsl
-Tags: store locator, map, stores, dealer locator, google sheets
+Tags: store locator, dealer locator, shop locator, branch locator, stockist
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Map of your points of sale: search by town, postcode or position, indexable stor
 == Description ==
 
 Saito Store Locator shows **where to find your products**: a full-width map with the list of your points of sale, a search field, and a page for each store that search engines can index.
+
+Use it as a shop locator, a dealer locator for your resellers, a branch locator for your agencies or a stockist list for your brand.
 
 **For visitors**
 
@@ -105,6 +107,9 @@ Google: https://policies.google.com/privacy — Apple: https://www.apple.com/leg
 4. The import report shown before the new list goes live.
 
 == Changelog ==
+
+= 1.0.6 =
+* Plugin page: more precise tags and description, to make the plugin easier to find. No change in how it works.
 
 = 1.0.5 =
 * The plugin is now available in English: settings, shared Saito menu and visitor texts follow the language of the site. Nothing changes on a French site.
